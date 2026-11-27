@@ -1291,16 +1291,16 @@ function initHeroSignature() {
     ctx.scale(scale, scale);
 
     const lineGrad = ctx.createLinearGradient(-130, 0, 140, 0);
-    lineGrad.addColorStop(0, '#f472b6');
-    lineGrad.addColorStop(0.5, '#c084fc');
-    lineGrad.addColorStop(1, '#38bdf8');
+    lineGrad.addColorStop(0, '#ffffff');
+    lineGrad.addColorStop(0.5, '#fdf0d5');
+    lineGrad.addColorStop(1, '#ffffff');
 
     ctx.strokeStyle = lineGrad;
     ctx.lineWidth = 3.1;
     ctx.lineCap = 'round';
     ctx.lineJoin = 'round';
-    ctx.shadowColor = 'rgba(168, 85, 247, 0.85)';
-    ctx.shadowBlur = 14;
+    ctx.shadowColor = 'rgba(253, 240, 213, 0.9)';
+    ctx.shadowBlur = 16;
 
     ctx.beginPath();
     for (let i = 0; i < count; i++) {
@@ -1312,8 +1312,8 @@ function initHeroSignature() {
 
     if (progress < 1) {
       const tip = sigPoints[count - 1];
-      ctx.shadowColor = '#38bdf8';
-      ctx.shadowBlur = 18;
+      ctx.shadowColor = '#ffffff';
+      ctx.shadowBlur = 20;
       ctx.fillStyle = '#ffffff';
       ctx.beginPath();
       ctx.arc(tip.x, tip.y, 3.8, 0, Math.PI * 2);
