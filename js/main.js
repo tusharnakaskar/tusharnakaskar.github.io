@@ -16,6 +16,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initCurrentYear();
   initCenteredNavScroll();
   initParallax();
+  initHeroSignature();
 });
 
 /* ==========================================================================
@@ -1213,6 +1214,137 @@ function initParallax() {
 
   render(currentScrollY);
 }
+
+/* ==========================================================================
+   10. Hero Neon Ink Signature Animation
+   ========================================================================== */
+function initHeroSignature() {
+  const canvas = document.getElementById('hero-neon-signature');
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+  if (!ctx) return;
+
+  const sampleCubic = (p0, p1, p2, p3, t) => {
+    const u = 1 - t;
+    return {
+      x: u * u * u * p0.x + 3 * u * u * t * p1.x + 3 * u * t * t * p2.x + t * t * t * p3.x,
+      y: u * u * u * p0.y + 3 * u * u * t * p1.y + 3 * u * t * t * p2.y + t * t * t * p3.y
+    };
+  };
+
+  // Stylized cursive signature stroke segments for "Tushar N."
+  const rawSegments = [
+    [{ x: -130, y: -28 }, { x: -125, y: -32 }, { x: -85, y: -36 }, { x: -75, y: -34 }],
+    [{ x: -102, y: -32 }, { x: -108, y: -5 }, { x: -115, y: 18 }, { x: -118, y: 26 }],
+    [{ x: -95, y: 8 }, { x: -85, y: 22 }, { x: -75, y: 22 }, { x: -68, y: 6 }],
+    [{ x: -68, y: 6 }, { x: -60, y: 24 }, { x: -48, y: 20 }, { x: -42, y: 8 }],
+    [{ x: -42, y: 8 }, { x: -30, y: -25 }, { x: -24, y: -28 }, { x: -28, y: 18 }],
+    [{ x: -28, y: 18 }, { x: -20, y: 2 }, { x: -10, y: 2 }, { x: -8, y: 18 }],
+    [{ x: -8, y: 18 }, { x: 4, y: 4 }, { x: 16, y: 6 }, { x: 20, y: 18 }],
+    [{ x: 20, y: 18 }, { x: 32, y: 4 }, { x: 42, y: 16 }, { x: 52, y: 12 }],
+    [{ x: 68, y: 20 }, { x: 76, y: -22 }, { x: 86, y: -22 }, { x: 92, y: 18 }],
+    [{ x: 92, y: 18 }, { x: 102, y: -20 }, { x: 112, y: -22 }, { x: 118, y: 16 }],
+    [{ x: 118, y: 16 }, { x: 132, y: 10 }, { x: 145, y: 18 }, { x: 135, y: 28 }],
+    [{ x: -125, y: 36 }, { x: -30, y: 30 }, { x: 65, y: 28 }, { x: 140, y: 34 }]
+  ];
+
+  const sigPoints = [];
+  rawSegments.forEach((seg, sIdx) => {
+    const steps = 22;
+    for (let i = 0; i <= steps; i++) {
+      const pt = sampleCubic(seg[0], seg[1], seg[2], seg[3], i / steps);
+      pt.move = i === 0 && (sIdx === 0 || sIdx === 1 || sIdx === 8 || sIdx === 11);
+      sigPoints.push(pt);
+    }
+  });
+
+  function resize() {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const rect = canvas.getBoundingClientRect();
+    if (!rect.width || !rect.height) return;
+    canvas.width = rect.width * dpr;
+    canvas.height = rect.height * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+
+  resize();
+  window.addEventListener('resize', resize, { passive: true });
+
+  const DRAW_MS = 2800;
+  const CYCLE_MS = 8500; // Draw in 2.8s, hold glowing, then seamlessly redraw
+  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let startTime = performance.now();
+
+  function drawSignature(progress) {
+    const w = canvas.clientWidth;
+    const h = canvas.clientHeight;
+    if (!w || !h) return;
+
+    ctx.clearRect(0, 0, w, h);
+
+    const scale = Math.min(w / 300, h / 82);
+    const count = Math.floor(progress * sigPoints.length);
+    if (count < 2) return;
+
+    ctx.save();
+    ctx.translate(w / 2, h / 2);
+    ctx.scale(scale, scale);
+
+    const lineGrad = ctx.createLinearGradient(-130, 0, 140, 0);
+    lineGrad.addColorStop(0, '#f472b6');
+    lineGrad.addColorStop(0.5, '#c084fc');
+    lineGrad.addColorStop(1, '#38bdf8');
+
+    ctx.strokeStyle = lineGrad;
+    ctx.lineWidth = 3.1;
+    ctx.lineCap = 'round';
+    ctx.lineJoin = 'round';
+    ctx.shadowColor = 'rgba(168, 85, 247, 0.85)';
+    ctx.shadowBlur = 14;
+
+    ctx.beginPath();
+    for (let i = 0; i < count; i++) {
+      const pt = sigPoints[i];
+      if (pt.move || i === 0) ctx.moveTo(pt.x, pt.y);
+      else ctx.lineTo(pt.x, pt.y);
+    }
+    ctx.stroke();
+
+    if (progress < 1) {
+      const tip = sigPoints[count - 1];
+      ctx.shadowColor = '#38bdf8';
+      ctx.shadowBlur = 18;
+      ctx.fillStyle = '#ffffff';
+      ctx.beginPath();
+      ctx.arc(tip.x, tip.y, 3.8, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    ctx.restore();
+  }
+
+  if (prefersReduced) {
+    drawSignature(1);
+    return;
+  }
+
+  const wrap = canvas.parentElement;
+  if (wrap) {
+    wrap.addEventListener('click', () => {
+      startTime = performance.now();
+    });
+  }
+
+  function animate(now) {
+    const elapsed = (now - startTime) % CYCLE_MS;
+    const drawProgress = Math.min(elapsed / DRAW_MS, 1);
+    drawSignature(drawProgress);
+    requestAnimationFrame(animate);
+  }
+
+  requestAnimationFrame(animate);
+}
+
 
 
 
