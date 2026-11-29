@@ -2831,19 +2831,18 @@ html.split-transition-active .split-curtain-right,
   height: 34px;
   margin-left: 0.85rem;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.06);
-  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: transparent;
+  border: none;
   color: #fdf0d5;
   cursor: pointer;
   flex-shrink: 0;
-  transition: background var(--trans), border-color var(--trans), color var(--trans), transform var(--trans), box-shadow var(--trans);
+  transition: background var(--trans), color var(--trans), transform var(--trans);
 }
 
 .theme-toggle-btn:hover,
 .theme-toggle-btn:focus-visible {
-  background: rgba(255, 255, 255, 0.14);
-  border-color: rgba(255, 255, 255, 0.32);
-  transform: scale(1.06);
+  background: rgba(255, 255, 255, 0.10);
+  transform: scale(1.08);
   outline: none;
 }
 
@@ -2951,15 +2950,14 @@ html.split-transition-active .split-curtain-right,
 }
 
 [data-theme="light"] .theme-toggle-btn {
-  background: rgba(15, 23, 42, 0.05);
-  border-color: rgba(15, 23, 42, 0.14);
+  background: transparent;
+  border: none;
   color: #334155;
 }
 
 [data-theme="light"] .theme-toggle-btn:hover,
 [data-theme="light"] .theme-toggle-btn:focus-visible {
-  background: rgba(15, 23, 42, 0.10);
-  border-color: rgba(15, 23, 42, 0.28);
+  background: rgba(15, 23, 42, 0.08);
   color: #0f172a;
 }
 
@@ -3042,7 +3040,6 @@ html.split-transition-active .split-curtain-right,
 
 [data-theme="light"] .home-project-card,
 [data-theme="light"] .achievement-card,
-[data-theme="light"] .contact-unified-panel,
 [data-theme="light"] .cert-card,
 [data-theme="light"] .project-card,
 [data-theme="light"] .feature-card,
@@ -3057,7 +3054,6 @@ html.split-transition-active .split-curtain-right,
 
 [data-theme="light"] .home-project-card:hover,
 [data-theme="light"] .achievement-card:hover,
-[data-theme="light"] .contact-unified-panel:hover,
 [data-theme="light"] .cert-card:hover,
 [data-theme="light"] .project-card:hover {
   background: #ffffff;
@@ -3065,9 +3061,19 @@ html.split-transition-active .split-curtain-right,
   box-shadow: 0 14px 36px rgba(15, 23, 42, 0.10);
 }
 
+[data-theme="light"] .contact-unified-panel,
+[data-theme="light"] .contact-unified-panel:hover {
+  background: transparent;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  border: none;
+  box-shadow: none;
+}
+
 [data-theme="light"] .academic-card-box {
-  background: rgba(241, 245, 249, 0.78);
+  background: rgba(255, 255, 255, 0.78);
   border-color: rgba(15, 23, 42, 0.10);
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
 }
 
 [data-theme="light"] .contact-panel-divider {
