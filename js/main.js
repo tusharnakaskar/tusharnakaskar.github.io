@@ -1294,11 +1294,11 @@ function initHeroSignature() {
     const isLight = document.documentElement.getAttribute('data-theme') === 'light';
     const lineGrad = ctx.createLinearGradient(-130, 0, 140, 0);
     if (isLight) {
-      lineGrad.addColorStop(0, '#0f172a');
+      lineGrad.addColorStop(0, '#000000');
       lineGrad.addColorStop(0.5, '#6c2d59');
-      lineGrad.addColorStop(1, '#0f172a');
-      ctx.shadowColor = 'rgba(108, 45, 89, 0.45)';
-      ctx.shadowBlur = 10;
+      lineGrad.addColorStop(1, '#000000');
+      ctx.shadowColor = 'rgba(108, 45, 89, 0.40)';
+      ctx.shadowBlur = 8;
     } else {
       lineGrad.addColorStop(0, '#ffffff');
       lineGrad.addColorStop(0.5, '#fdf0d5');
