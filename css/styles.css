@@ -2868,16 +2868,16 @@ html.split-transition-active .split-curtain-right,
   --bg-surface-hover: #f1f5f9;
   --bg-nav:           rgba(248, 250, 252, 0.82);
 
-  --border-subtle:    rgba(0, 0, 0, 0.12);
-  --border-hover:     rgba(0, 0, 0, 0.28);
-  --text-main:        #000000;
-  --text-muted:       #111827;
-  --text-dim:         #1f2937;
+  --border-subtle:    rgba(15, 23, 42, 0.10);
+  --border-hover:     rgba(15, 23, 42, 0.24);
+  --text-main:        #0f172a;
+  --text-muted:       #475569;
+  --text-dim:         #64748b;
 
-  --papaya-whip:          #000000;
-  --papaya-whip-subtle:   rgba(0, 0, 0, 0.06);
-  --papaya-whip-border:   rgba(0, 0, 0, 0.22);
-  --white:                #000000;
+  --papaya-whip:          #0f172a;
+  --papaya-whip-subtle:   rgba(15, 23, 42, 0.06);
+  --papaya-whip-border:   rgba(15, 23, 42, 0.22);
+  --white:                #0f172a;
 
   --platinum:             #334155;
   --platinum-subtle:      rgba(51, 65, 85, 0.08);
@@ -2969,38 +2969,44 @@ html.split-transition-active .split-curtain-right,
   display: block;
 }
 
-/* Remove faded ambient background video & overlay completely in Light Mode */
-[data-theme="light"] .video-bg-wrapper {
-  display: none;
+/* Light Ambient Background Video Overlay */
+[data-theme="light"] .bg-video-layer.active,
+[data-theme="light"] #bg-video.active {
+  opacity: 0.14;
+  filter: brightness(1.3) contrast(0.95) saturate(0.85);
+}
+
+[data-theme="light"] .video-bg-overlay {
+  background: radial-gradient(circle at 50% 50%, rgba(248, 250, 252, 0.45) 0%, rgba(248, 250, 252, 0.78) 78%, rgba(248, 250, 252, 0.95) 100%);
 }
 
 /* Light Hero Typography & Skill Pills */
 [data-theme="light"] .hero-name-center {
-  color: #000000 !important;
-  text-shadow: none;
+  color: #0f172a !important;
+  text-shadow: 0 2px 24px rgba(255, 255, 255, 0.85);
 }
 
 [data-theme="light"] .hero-role-center {
-  color: #000000;
+  color: #1e293b;
   text-shadow: none;
 }
 
 [data-theme="light"] .hero-bio-center {
-  color: #111827;
+  color: #475569;
   text-shadow: none;
 }
 
 [data-theme="light"] .skill-pill {
-  background: #ffffff;
-  border-color: rgba(0, 0, 0, 0.14);
-  color: #000000;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+  background: rgba(255, 255, 255, 0.75);
+  border-color: rgba(15, 23, 42, 0.12);
+  color: #334155;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
 }
 
 [data-theme="light"] .skill-pill:hover {
-  background: #f1f5f9;
-  border-color: rgba(0, 0, 0, 0.30);
-  color: #000000;
+  background: #ffffff;
+  border-color: rgba(15, 23, 42, 0.24);
+  color: #0f172a;
 }
 
 /* Light Section Headings, Cards & Panels */
@@ -3015,7 +3021,7 @@ html.split-transition-active .split-curtain-right,
 [data-theme="light"] .feature-card h3,
 [data-theme="light"] .contact-form-panel h3,
 [data-theme="light"] .skill-cat-title {
-  color: #000000;
+  color: #0f172a;
 }
 
 [data-theme="light"] .section-subtitle,
@@ -3028,10 +3034,8 @@ html.split-transition-active .split-curtain-right,
 [data-theme="light"] .cert-desc,
 [data-theme="light"] .project-desc,
 [data-theme="light"] .feature-card p,
-[data-theme="light"] .contact-form-panel > p,
-[data-theme="light"] .site-footer,
-[data-theme="light"] .footer-text {
-  color: #111827;
+[data-theme="light"] .contact-form-panel > p {
+  color: #475569;
 }
 
 [data-theme="light"] .home-project-card,
@@ -3041,11 +3045,11 @@ html.split-transition-active .split-curtain-right,
 [data-theme="light"] .feature-card,
 [data-theme="light"] .contact-form-panel,
 [data-theme="light"] .skill-category {
-  background: #ffffff;
-  backdrop-filter: none;
-  -webkit-backdrop-filter: none;
-  border-color: rgba(0, 0, 0, 0.12);
-  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.05);
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-color: rgba(15, 23, 42, 0.10);
+  box-shadow: 0 8px 28px rgba(15, 23, 42, 0.06);
 }
 
 [data-theme="light"] .home-project-card:hover,
@@ -3053,8 +3057,8 @@ html.split-transition-active .split-curtain-right,
 [data-theme="light"] .cert-card:hover,
 [data-theme="light"] .project-card:hover {
   background: #ffffff;
-  border-color: rgba(0, 0, 0, 0.24);
-  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.09);
+  border-color: rgba(15, 23, 42, 0.18);
+  box-shadow: 0 14px 36px rgba(15, 23, 42, 0.10);
 }
 
 [data-theme="light"] .contact-unified-panel,
@@ -3067,23 +3071,27 @@ html.split-transition-active .split-curtain-right,
 }
 
 [data-theme="light"] .academic-card-box {
-  background: #ffffff;
-  border-color: rgba(0, 0, 0, 0.12);
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.04);
+  background: rgba(255, 255, 255, 0.78);
+  border-color: rgba(15, 23, 42, 0.10);
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
 }
 
 [data-theme="light"] .contact-panel-divider {
-  background: rgba(0, 0, 0, 0.12);
+  background: rgba(15, 23, 42, 0.10);
 }
 
 [data-theme="light"] .tag,
 [data-theme="light"] .skill-pill-item {
-  background: rgba(0, 0, 0, 0.05);
-  border-color: rgba(0, 0, 0, 0.12);
-  color: #000000;
+  background: rgba(15, 23, 42, 0.05);
+  border-color: rgba(15, 23, 42, 0.10);
+  color: #334155;
 }
 
 /* Light Contact / About Section Overrides */
+[data-theme="light"] .contact-interface-wrapper::before {
+  display: none;
+}
+
 [data-theme="light"] #contact .section-title,
 [data-theme="light"] #contact .section-subtitle,
 [data-theme="light"] #contact .academic-title,
@@ -3094,26 +3102,26 @@ html.split-transition-active .split-curtain-right,
 }
 
 [data-theme="light"] .platform-github {
-  color: #000000;
+  color: #0f172a;
 }
 
 [data-theme="light"] .platform-link {
-  color: #000000;
+  color: #334155;
 }
 
 [data-theme="light"] .platform-link:hover,
 [data-theme="light"] .platform-email-link:hover,
 [data-theme="light"] .platform-email-link:focus-visible {
-  color: #000000;
+  color: #0f172a;
 }
 
 [data-theme="light"] .copy-email-btn {
-  color: #1f2937;
+  color: #64748b;
 }
 
 [data-theme="light"] .copy-email-btn:hover,
 [data-theme="light"] .copy-email-btn:focus-visible {
-  color: #000000;
+  color: #0f172a;
 }
 
 [data-theme="light"] .form-input,
