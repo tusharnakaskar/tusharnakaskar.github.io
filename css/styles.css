@@ -3101,12 +3101,15 @@ html.split-transition-active .split-curtain-right,
   text-shadow: none;
 }
 
+[data-theme="light"] #contact .platform-email,
+[data-theme="light"] #contact .platform-linkedin,
 [data-theme="light"] .platform-github {
   color: #0f172a;
 }
 
+[data-theme="light"] #contact .platform-link,
 [data-theme="light"] .platform-link {
-  color: #334155;
+  color: #0f172a;
 }
 
 [data-theme="light"] .platform-link:hover,
