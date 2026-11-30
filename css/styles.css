@@ -3014,6 +3014,7 @@ html.split-transition-active .split-curtain-right,
 [data-theme="light"] .page-title,
 [data-theme="light"] .project-card-heading,
 [data-theme="light"] .achievement-title,
+[data-theme="light"] .achieve-card-heading,
 [data-theme="light"] .academic-title,
 [data-theme="light"] .academic-card-inst,
 [data-theme="light"] .cert-title,
@@ -3029,6 +3030,7 @@ html.split-transition-active .split-curtain-right,
 [data-theme="light"] .project-card-desc,
 [data-theme="light"] .project-card-bullets li,
 [data-theme="light"] .achievement-desc,
+[data-theme="light"] .achieve-card-desc,
 [data-theme="light"] .about-summary-desc,
 [data-theme="light"] .academic-card-meta,
 [data-theme="light"] .cert-desc,
@@ -3096,6 +3098,18 @@ html.split-transition-active .split-curtain-right,
   color: #003049 !important;
   background: rgba(102, 155, 188, 0.16) !important;
   border: 1px solid rgba(102, 155, 188, 0.45) !important;
+}
+
+/* 1st Milestone Card (DSA / Cyan) Light Mode Contrast */
+[data-theme="light"] .achieve-icon.icon-cyan,
+[data-theme="light"] .achieve-icon.icon-dsa,
+[data-theme="light"] .badge-cyan,
+[data-theme="light"] .badge-dsa {
+  color: #0369a1;
+}
+
+[data-theme="light"] .card-accent-cyan:hover {
+  border-color: #0369a1;
 }
 
 /* Light Contact / About Section Overrides */
