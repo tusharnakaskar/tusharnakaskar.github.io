@@ -3087,6 +3087,17 @@ html.split-transition-active .split-curtain-right,
   color: #334155;
 }
 
+[data-theme="light"] .card-accent-gold .tag,
+[data-theme="light"] .card-theme-gold .tag,
+[data-theme="light"] .tag-gold,
+[data-theme="light"] .card-accent-cyan .tag,
+[data-theme="light"] .card-theme-cyan .tag,
+[data-theme="light"] .tag-cyan {
+  color: #003049 !important;
+  background: rgba(102, 155, 188, 0.16) !important;
+  border: 1px solid rgba(102, 155, 188, 0.45) !important;
+}
+
 /* Light Contact / About Section Overrides */
 [data-theme="light"] .contact-interface-wrapper::before {
   display: none;
