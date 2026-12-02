@@ -3217,50 +3217,50 @@ html.split-transition-active .split-curtain-right,
   color: #111827;
 }
 
-/* Navigation Bar: My Resume Button (Plum Gradient, No Symbol) */
+/* Navigation Bar: My Resume Button (Flat Solid Plum, No Shading) */
 .nav-btn-resume {
   color: #ffffff !important;
   font-weight: 700;
-  padding: 0.5rem 1.25rem;
-  border-radius: 10px;
-  background: linear-gradient(135deg, #6c2d59 0%, #9d4182 100%);
-  border: 1px solid rgba(244, 114, 182, 0.45);
-  box-shadow: 0 4px 16px rgba(108, 45, 89, 0.55);
-  transition: all 250ms ease;
+  padding: 0.45rem 1.1rem;
+  border-radius: var(--radius-sm);
+  background: #6c2d59;
+  border: 1px solid #8c3c74;
+  box-shadow: none;
+  transition: background 200ms ease, border-color 200ms ease, transform 200ms ease;
 }
 
 .nav-btn-resume:hover,
 .nav-btn-resume:focus-visible {
   color: #ffffff !important;
-  background: linear-gradient(135deg, #7e3568 0%, #b44b95 100%);
-  border-color: rgba(244, 114, 182, 0.75);
+  background: #7e3568;
+  border-color: #a8478c;
   transform: translateY(-1px);
-  box-shadow: 0 8px 22px rgba(157, 65, 130, 0.65);
+  box-shadow: none;
 }
 
 .mobile-btn-resume {
   color: #ffffff !important;
   font-weight: 700;
-  background: linear-gradient(135deg, #6c2d59 0%, #9d4182 100%);
-  border: 1px solid rgba(244, 114, 182, 0.45);
-  box-shadow: 0 4px 14px rgba(108, 45, 89, 0.45);
+  background: #6c2d59;
+  border: 1px solid #8c3c74;
+  box-shadow: none;
 }
 
 [data-theme="light"] .nav-btn-resume,
 [data-theme="light"] .mobile-btn-resume {
-  background: linear-gradient(135deg, #6c2d59 0%, #8b3a73 100%);
+  background: #6c2d59;
   border-color: #6c2d59;
   color: #ffffff !important;
-  box-shadow: 0 4px 14px rgba(108, 45, 89, 0.25);
+  box-shadow: none;
 }
 
 [data-theme="light"] .nav-btn-resume:hover,
 [data-theme="light"] .nav-btn-resume:focus-visible,
 [data-theme="light"] .mobile-btn-resume:hover {
-  background: linear-gradient(135deg, #582248 0%, #783063 100%);
+  background: #582248;
   border-color: #582248;
   color: #ffffff !important;
-  box-shadow: 0 8px 20px rgba(108, 45, 89, 0.35);
+  box-shadow: none;
 }
 
 /* Light Contact / About Section Overrides */
