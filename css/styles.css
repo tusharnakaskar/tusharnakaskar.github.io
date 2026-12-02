@@ -2881,11 +2881,38 @@ html.split-transition-active .split-curtain-right,
   --papaya-whip-border:   rgba(0, 0, 0, 0.22);
   --white:                #000000;
 
-  --platinum:             #334155;
-  --platinum-subtle:      rgba(51, 65, 85, 0.08);
-  --platinum-border:      rgba(51, 65, 85, 0.35);
+  --platinum:             #1e293b;
+  --platinum-subtle:      rgba(30, 41, 59, 0.08);
+  --platinum-border:      rgba(30, 41, 59, 0.35);
 
   /* Accessible deepened accents for crisp contrast on light surfaces */
+  --steel-blue:           #0369a1;
+  --steel-blue-hover:     #075985;
+  --steel-blue-subtle:    rgba(3, 105, 161, 0.10);
+  --steel-blue-border:    rgba(3, 105, 161, 0.38);
+
+  --blue:                 #0369a1;
+  --blue-hover:           #075985;
+  --blue-subtle:          rgba(3, 105, 161, 0.10);
+  --blue-border:          rgba(3, 105, 161, 0.38);
+
+  --cyan:                 #0369a1;
+  --cyan-subtle:          rgba(3, 105, 161, 0.10);
+  --cyan-border:          rgba(3, 105, 161, 0.38);
+
+  --gold:                 #0369a1;
+  --gold-hover:           #075985;
+  --gold-subtle:          rgba(3, 105, 161, 0.10);
+  --gold-border:          rgba(3, 105, 161, 0.38);
+
+  --green:                #047857;
+  --green-subtle:         rgba(4, 120, 87, 0.10);
+  --green-border:         rgba(4, 120, 87, 0.35);
+
+  --purple:               #6d28d9;
+  --purple-subtle:        rgba(109, 40, 217, 0.10);
+  --purple-border:        rgba(109, 40, 217, 0.35);
+
   --research-pink:        #be185d;
   --research-pink-subtle: rgba(190, 24, 93, 0.08);
   --research-pink-border: rgba(190, 24, 93, 0.32);
@@ -3114,6 +3141,57 @@ html.split-transition-active .split-curtain-right,
 
 [data-theme="light"] .card-accent-cyan:hover {
   border-color: #0369a1;
+}
+
+/* Deepened Light-Mode Buttons, Badges & Icons */
+[data-theme="light"] .btn-outline-purple {
+  background: rgba(109, 40, 217, 0.08);
+  color: #5b21b6;
+  border-color: rgba(109, 40, 217, 0.45);
+}
+
+[data-theme="light"] .btn-outline-purple:hover {
+  background: #6d28d9;
+  border-color: #6d28d9;
+  color: #ffffff;
+  box-shadow: 0 4px 16px rgba(109, 40, 217, 0.25);
+}
+
+[data-theme="light"] .btn-outline-cyan:hover,
+[data-theme="light"] .btn-outline-platinum:hover,
+[data-theme="light"] .btn-outline-view-more:hover {
+  background: #1e293b;
+  border-color: #1e293b;
+  color: #ffffff;
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.18);
+}
+
+[data-theme="light"] .card-accent-purple .tag,
+[data-theme="light"] .card-theme-purple .tag,
+[data-theme="light"] .tag-purple {
+  color: #5b21b6 !important;
+  background: rgba(109, 40, 217, 0.10) !important;
+  border: 1px solid rgba(109, 40, 217, 0.35) !important;
+}
+
+[data-theme="light"] .badge-red,
+[data-theme="light"] .icon-red {
+  color: #b91c1c;
+}
+
+[data-theme="light"] .badge-blue,
+[data-theme="light"] .badge-gold,
+[data-theme="light"] .page-tag-blue,
+[data-theme="light"] .icon-blue,
+[data-theme="light"] .icon-cyan,
+[data-theme="light"] .icon-gold {
+  color: #0369a1;
+}
+
+[data-theme="light"] .icon-cyan,
+[data-theme="light"] .icon-gold {
+  background: rgba(3, 105, 161, 0.10);
+  border-color: rgba(3, 105, 161, 0.35);
 }
 
 /* Light Contact / About Section Overrides */
