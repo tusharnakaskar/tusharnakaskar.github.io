@@ -327,13 +327,13 @@ ul, ol { list-style: none; }
   color: #ffffff;
   background: transparent;
   border-color: transparent;
-  text-shadow: 0 0 10px rgba(255, 255, 255, 0.85), 0 0 22px rgba(168, 85, 247, 0.55);
+  text-shadow: 0 0 6px rgba(255, 255, 255, 0.32);
 }
 .nav-link.active {
   color: #ffffff;
   background: transparent;
   border-color: transparent;
-  text-shadow: 0 0 10px rgba(255, 255, 255, 0.9), 0 0 22px rgba(168, 85, 247, 0.65);
+  text-shadow: 0 0 6px rgba(255, 255, 255, 0.38);
   font-weight: 600;
 }
 
@@ -431,13 +431,13 @@ ul, ol { list-style: none; }
   color: #ffffff;
   background: transparent;
   border-color: transparent;
-  text-shadow: 0 0 10px rgba(255, 255, 255, 0.85), 0 0 22px rgba(168, 85, 247, 0.55);
+  text-shadow: 0 0 6px rgba(255, 255, 255, 0.32);
 }
 .mobile-link.active {
   color: #ffffff;
   background: transparent;
   border-color: transparent;
-  text-shadow: 0 0 10px rgba(255, 255, 255, 0.9), 0 0 22px rgba(168, 85, 247, 0.65);
+  text-shadow: 0 0 6px rgba(255, 255, 255, 0.38);
   font-weight: 600;
 }
 
@@ -2976,7 +2976,7 @@ html.split-transition-active .split-curtain-right,
   color: #6c2d59;
   background: transparent;
   border-color: transparent;
-  text-shadow: 0 0 12px rgba(108, 45, 89, 0.45);
+  text-shadow: 0 0 6px rgba(108, 45, 89, 0.20);
 }
 
 [data-theme="light"] .nav-btn-about,
