@@ -2948,6 +2948,9 @@ html.split-transition-active .split-curtain-right,
   box-shadow: 0 8px 28px -4px rgba(15, 23, 42, 0.10);
 }
 
+[data-theme="light"] .brand-logo,
+[data-theme="light"] .brand-text,
+[data-theme="light"] .brand-name,
 [data-theme="light"] .nav-link,
 [data-theme="light"] .nav-back-link,
 [data-theme="light"] .mobile-link,
