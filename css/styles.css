@@ -2835,7 +2835,7 @@ html.split-transition-active .split-curtain-right,
   border-radius: 999px;
   background: transparent;
   border: none;
-  color: #fdf0d5;
+  color: #ffffff;
   cursor: pointer;
   flex-shrink: 0;
   transition: background var(--trans), color var(--trans), transform var(--trans);
@@ -2984,13 +2984,13 @@ html.split-transition-active .split-curtain-right,
 [data-theme="light"] .theme-toggle-btn {
   background: transparent;
   border: none;
-  color: #334155;
+  color: #000000;
 }
 
 [data-theme="light"] .theme-toggle-btn:hover,
 [data-theme="light"] .theme-toggle-btn:focus-visible {
-  background: rgba(15, 23, 42, 0.08);
-  color: #0f172a;
+  background: rgba(0, 0, 0, 0.08);
+  color: #000000;
 }
 
 [data-theme="light"] .theme-toggle-btn .theme-icon-sun {
