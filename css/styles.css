@@ -3217,52 +3217,6 @@ html.split-transition-active .split-curtain-right,
   color: #111827;
 }
 
-/* Navigation Bar: My Resume Button (Flat Solid Plum, No Shading) */
-.nav-btn-resume {
-  color: #ffffff !important;
-  font-weight: 700;
-  padding: 0.45rem 1.1rem;
-  border-radius: var(--radius-sm);
-  background: #6c2d59;
-  border: 1px solid #8c3c74;
-  box-shadow: none;
-  transition: background 200ms ease, border-color 200ms ease, transform 200ms ease;
-}
-
-.nav-btn-resume:hover,
-.nav-btn-resume:focus-visible {
-  color: #ffffff !important;
-  background: #7e3568;
-  border-color: #a8478c;
-  transform: translateY(-1px);
-  box-shadow: none;
-}
-
-.mobile-btn-resume {
-  color: #ffffff !important;
-  font-weight: 700;
-  background: #6c2d59;
-  border: 1px solid #8c3c74;
-  box-shadow: none;
-}
-
-[data-theme="light"] .nav-btn-resume,
-[data-theme="light"] .mobile-btn-resume {
-  background: #6c2d59;
-  border-color: #6c2d59;
-  color: #ffffff !important;
-  box-shadow: none;
-}
-
-[data-theme="light"] .nav-btn-resume:hover,
-[data-theme="light"] .nav-btn-resume:focus-visible,
-[data-theme="light"] .mobile-btn-resume:hover {
-  background: #582248;
-  border-color: #582248;
-  color: #ffffff !important;
-  box-shadow: none;
-}
-
 /* Light Contact / About Section Overrides */
 [data-theme="light"] .contact-interface-wrapper::before {
   display: none;
