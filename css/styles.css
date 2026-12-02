@@ -3197,6 +3197,26 @@ html.split-transition-active .split-curtain-right,
   border-color: rgba(3, 105, 161, 0.35);
 }
 
+[data-theme="light"] .home-cta-strip {
+  background: linear-gradient(135deg, rgba(3, 105, 161, 0.08), #ffffff);
+  border-color: rgba(3, 105, 161, 0.25);
+  box-shadow: 0 6px 24px rgba(15, 23, 42, 0.05);
+}
+
+[data-theme="light"] .home-cta-strip:hover {
+  border-color: rgba(3, 105, 161, 0.45);
+  box-shadow: 0 10px 28px rgba(3, 105, 161, 0.12);
+}
+
+[data-theme="light"] .cta-strip-text h3,
+[data-theme="light"] .cta-strip-code-title {
+  color: #000000 !important;
+}
+
+[data-theme="light"] .cta-strip-text p {
+  color: #111827;
+}
+
 /* Light Contact / About Section Overrides */
 [data-theme="light"] .contact-interface-wrapper::before {
   display: none;
