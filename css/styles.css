@@ -2870,14 +2870,14 @@ html.split-transition-active .split-curtain-right,
 
   --border-subtle:    rgba(15, 23, 42, 0.10);
   --border-hover:     rgba(15, 23, 42, 0.24);
-  --text-main:        #0f172a;
-  --text-muted:       #475569;
-  --text-dim:         #64748b;
+  --text-main:        #000000;
+  --text-muted:       #000000;
+  --text-dim:         #111827;
 
-  --papaya-whip:          #0f172a;
-  --papaya-whip-subtle:   rgba(15, 23, 42, 0.06);
-  --papaya-whip-border:   rgba(15, 23, 42, 0.22);
-  --white:                #0f172a;
+  --papaya-whip:          #000000;
+  --papaya-whip-subtle:   rgba(0, 0, 0, 0.06);
+  --papaya-whip-border:   rgba(0, 0, 0, 0.22);
+  --white:                #000000;
 
   --platinum:             #334155;
   --platinum-subtle:      rgba(51, 65, 85, 0.08);
@@ -2923,7 +2923,7 @@ html.split-transition-active .split-curtain-right,
 [data-theme="light"] .nav-back-link,
 [data-theme="light"] .mobile-link,
 [data-theme="light"] .mobile-toggle {
-  color: #334155;
+  color: #000000;
 }
 
 [data-theme="light"] .nav-link:hover,
@@ -2931,7 +2931,7 @@ html.split-transition-active .split-curtain-right,
 [data-theme="light"] .nav-back-link:hover,
 [data-theme="light"] .mobile-link:hover,
 [data-theme="light"] .mobile-link.active {
-  color: #0f172a;
+  color: #000000;
 }
 
 [data-theme="light"] .nav-btn-about,
@@ -2982,31 +2982,31 @@ html.split-transition-active .split-curtain-right,
 
 /* Light Hero Typography & Skill Pills */
 [data-theme="light"] .hero-name-center {
-  color: #0f172a !important;
+  color: #000000 !important;
   text-shadow: 0 2px 24px rgba(255, 255, 255, 0.85);
 }
 
 [data-theme="light"] .hero-role-center {
-  color: #1e293b;
+  color: #000000;
   text-shadow: none;
 }
 
 [data-theme="light"] .hero-bio-center {
-  color: #475569;
+  color: #000000;
   text-shadow: none;
 }
 
 [data-theme="light"] .skill-pill {
   background: rgba(255, 255, 255, 0.75);
-  border-color: rgba(15, 23, 42, 0.12);
-  color: #334155;
-  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+  border-color: rgba(0, 0, 0, 0.14);
+  color: #000000;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
 }
 
 [data-theme="light"] .skill-pill:hover {
   background: #ffffff;
-  border-color: rgba(15, 23, 42, 0.24);
-  color: #0f172a;
+  border-color: rgba(0, 0, 0, 0.28);
+  color: #000000;
 }
 
 /* Light Section Headings, Cards & Panels */
@@ -3022,7 +3022,7 @@ html.split-transition-active .split-curtain-right,
 [data-theme="light"] .feature-card h3,
 [data-theme="light"] .contact-form-panel h3,
 [data-theme="light"] .skill-cat-title {
-  color: #0f172a;
+  color: #000000;
 }
 
 [data-theme="light"] .section-subtitle,
@@ -3036,8 +3036,10 @@ html.split-transition-active .split-curtain-right,
 [data-theme="light"] .cert-desc,
 [data-theme="light"] .project-desc,
 [data-theme="light"] .feature-card p,
-[data-theme="light"] .contact-form-panel > p {
-  color: #475569;
+[data-theme="light"] .contact-form-panel > p,
+[data-theme="light"] .site-footer,
+[data-theme="light"] .footer-text {
+  color: #000000;
 }
 
 [data-theme="light"] .home-project-card,
@@ -3084,9 +3086,9 @@ html.split-transition-active .split-curtain-right,
 
 [data-theme="light"] .tag,
 [data-theme="light"] .skill-pill-item {
-  background: rgba(15, 23, 42, 0.05);
-  border-color: rgba(15, 23, 42, 0.10);
-  color: #334155;
+  background: rgba(0, 0, 0, 0.05);
+  border-color: rgba(0, 0, 0, 0.12);
+  color: #000000;
 }
 
 [data-theme="light"] .card-accent-gold .tag,
@@ -3129,27 +3131,27 @@ html.split-transition-active .split-curtain-right,
 [data-theme="light"] #contact .platform-email,
 [data-theme="light"] #contact .platform-linkedin,
 [data-theme="light"] .platform-github {
-  color: #0f172a;
+  color: #000000;
 }
 
 [data-theme="light"] #contact .platform-link,
 [data-theme="light"] .platform-link {
-  color: #0f172a;
+  color: #000000;
 }
 
 [data-theme="light"] .platform-link:hover,
 [data-theme="light"] .platform-email-link:hover,
 [data-theme="light"] .platform-email-link:focus-visible {
-  color: #0f172a;
+  color: #000000;
 }
 
 [data-theme="light"] .copy-email-btn {
-  color: #64748b;
+  color: #111827;
 }
 
 [data-theme="light"] .copy-email-btn:hover,
 [data-theme="light"] .copy-email-btn:focus-visible {
-  color: #0f172a;
+  color: #000000;
 }
 
 [data-theme="light"] .form-input,
