@@ -36,9 +36,6 @@
   <script>
     (function() {
       try {
-        if (localStorage.getItem('portfolio_theme') === 'light') {
-          document.documentElement.setAttribute('data-theme', 'light');
-        }
         if (sessionStorage.getItem('portfolio_page_transition') === '1' || window.location.search.indexOf('transition=1') !== -1) {
           document.documentElement.classList.add('split-transition-active');
         }

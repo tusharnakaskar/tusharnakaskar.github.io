@@ -4,7 +4,6 @@
  */
 
 document.addEventListener('DOMContentLoaded', () => {
-  initThemeToggle();
   initAdvancedCanvas();
   initBgVideo();
   initHeaderScroll();
@@ -1291,21 +1290,12 @@ function initHeroSignature() {
     ctx.translate(w / 2, h / 2);
     ctx.scale(scale, scale);
 
-    const isLight = document.documentElement.getAttribute('data-theme') === 'light';
     const lineGrad = ctx.createLinearGradient(-130, 0, 140, 0);
-    if (isLight) {
-      lineGrad.addColorStop(0, '#0f172a');
-      lineGrad.addColorStop(0.5, '#6c2d59');
-      lineGrad.addColorStop(1, '#0f172a');
-      ctx.shadowColor = 'rgba(108, 45, 89, 0.45)';
-      ctx.shadowBlur = 10;
-    } else {
-      lineGrad.addColorStop(0, '#ffffff');
-      lineGrad.addColorStop(0.5, '#fdf0d5');
-      lineGrad.addColorStop(1, '#ffffff');
-      ctx.shadowColor = 'rgba(253, 240, 213, 0.75)';
-      ctx.shadowBlur = 12;
-    }
+    lineGrad.addColorStop(0, '#ffffff');
+    lineGrad.addColorStop(0.5, '#fdf0d5');
+    lineGrad.addColorStop(1, '#ffffff');
+    ctx.shadowColor = 'rgba(253, 240, 213, 0.75)';
+    ctx.shadowBlur = 12;
 
     ctx.strokeStyle = lineGrad;
     ctx.lineWidth = 3.1;
@@ -1322,9 +1312,9 @@ function initHeroSignature() {
 
     if (progress < 1) {
       const tip = sigPoints[count - 1];
-      ctx.shadowColor = isLight ? '#6c2d59' : '#ffffff';
+      ctx.shadowColor = '#ffffff';
       ctx.shadowBlur = 14;
-      ctx.fillStyle = isLight ? '#6c2d59' : '#ffffff';
+      ctx.fillStyle = '#ffffff';
       ctx.beginPath();
       ctx.arc(tip.x, tip.y, 3.8, 0, Math.PI * 2);
       ctx.fill();
@@ -1335,7 +1325,6 @@ function initHeroSignature() {
 
   if (prefersReduced) {
     drawSignature(1);
-    window.addEventListener('themechange', () => drawSignature(1));
     return;
   }
 
@@ -1354,56 +1343,6 @@ function initHeroSignature() {
   }
 
   requestAnimationFrame(animate);
-}
-
-/* ==========================================================================
-   11. Light / Dark Theme Toggle
-   ========================================================================== */
-function initThemeToggle() {
-  const headerInner = document.querySelector('.site-header .header-inner');
-  if (!headerInner || document.getElementById('theme-toggle-btn')) return;
-
-  const btn = document.createElement('button');
-  btn.type = 'button';
-  btn.id = 'theme-toggle-btn';
-  btn.className = 'theme-toggle-btn';
-  btn.innerHTML = `
-    <svg class="theme-icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-      <circle cx="12" cy="12" r="4.5"/>
-      <path d="M12 2v2"/><path d="M12 20v2"/><path d="M2 12h2"/><path d="M20 12h2"/>
-    </svg>
-    <svg class="theme-icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-      <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
-    </svg>
-  `;
-
-  const syncAria = () => {
-    const isLight = document.documentElement.getAttribute('data-theme') === 'light';
-    btn.setAttribute('aria-label', isLight ? 'Switch to dark theme' : 'Switch to light theme');
-    btn.setAttribute('title', isLight ? 'Switch to Dark Mode' : 'Switch to Light Mode');
-  };
-
-  syncAria();
-
-  btn.addEventListener('click', () => {
-    const isLight = document.documentElement.getAttribute('data-theme') === 'light';
-    if (isLight) {
-      document.documentElement.removeAttribute('data-theme');
-      localStorage.setItem('portfolio_theme', 'dark');
-    } else {
-      document.documentElement.setAttribute('data-theme', 'light');
-      localStorage.setItem('portfolio_theme', 'light');
-    }
-    syncAria();
-    window.dispatchEvent(new Event('themechange'));
-  });
-
-  const mobileToggle = headerInner.querySelector('.mobile-toggle');
-  if (mobileToggle) {
-    headerInner.insertBefore(btn, mobileToggle);
-  } else {
-    headerInner.appendChild(btn);
-  }
 }
 
 
