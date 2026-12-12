@@ -113,8 +113,8 @@
   --email-heading:         #ef4444;
 
   /* ── Typography ── */
-  --font-sans: 'Roboto Mono', 'JetBrains Mono', monospace;
-  --font-mono: 'Roboto Mono', 'JetBrains Mono', monospace;
+  --font-sans: 'Source Code Pro', 'JetBrains Mono', monospace;
+  --font-mono: 'Source Code Pro', 'JetBrains Mono', monospace;
 
   /* ── Sizing & Radius ── */
   --max-width:        1140px;
