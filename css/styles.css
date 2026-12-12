@@ -113,8 +113,8 @@
   --email-heading:         #ef4444;
 
   /* ── Typography ── */
-  --font-sans: 'Source Code Pro', 'JetBrains Mono', monospace;
-  --font-mono: 'Source Code Pro', 'JetBrains Mono', monospace;
+  --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
 
   /* ── Sizing & Radius ── */
   --max-width:        1140px;
@@ -534,6 +534,7 @@ ul, ol { list-style: none; }
 }
 
 .hero-role-center {
+  font-family: 'Source Code Pro', 'JetBrains Mono', monospace;
   font-size: 1.25rem;
   font-weight: 600;
   color: #f1f5f9;
@@ -541,11 +542,19 @@ ul, ol { list-style: none; }
   margin-bottom: 0.85rem;
 }
 
+.site-header,
+.site-header .nav-link,
+.site-header .mobile-link,
+.quick-skills-strip .skill-pill {
+  font-family: 'Source Code Pro', 'JetBrains Mono', monospace;
+}
+
 .role-tag-accent {
   color: #ef4444;
 }
 
 .hero-bio-center {
+  font-family: 'Source Code Pro', 'JetBrains Mono', monospace;
   font-size: 1.05rem;
   color: #cbd5e1;
   text-shadow: 0 2px 12px rgba(0, 0, 0, 0.95);
@@ -2021,7 +2030,8 @@ ul, ol { list-style: none; }
   .hero-section-centered { padding: 2rem 0 1.75rem; min-height: auto; }
   .hero-signature-wrap { width: 220px; height: 60px; margin-bottom: 0.25rem; }
   .hero-name-center { font-size: 3.25rem; }
-  .hero-role-center { font-size: 1.15rem; }
+  .hero-role-center {
+  font-family: 'Source Code Pro', 'JetBrains Mono', monospace; font-size: 1.15rem; }
   .hero-actions-center { flex-direction: column; width: 100%; }
   .hero-actions-center .btn { width: 100%; }
   .footer-inner { flex-direction: column; align-items: flex-start; }
