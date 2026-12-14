@@ -542,9 +542,7 @@ ul, ol { list-style: none; }
   margin-bottom: 0.85rem;
 }
 
-.site-header,
-.site-header .nav-link,
-.site-header .mobile-link,
+.brand-logo .brand-text,
 .quick-skills-strip .skill-pill {
   font-family: 'Source Code Pro', 'JetBrains Mono', monospace;
 }
