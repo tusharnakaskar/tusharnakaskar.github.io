@@ -733,8 +733,8 @@ ul, ol { list-style: none; }
   border-color: var(--purple);
   color: var(--papaya-whip);
   transform: translateY(-2px);
-  box-shadow: 0 4px 18px rgba(139, 92, 246, 0.35);
-  text-shadow: 0 0 8px rgba(253, 240, 213, 0.55);
+  box-shadow: 0 2px 10px rgba(139, 92, 246, 0.20);
+  text-shadow: 0 0 4px rgba(253, 240, 213, 0.28);
 }
 
 /* Research Pink Hollow Button (#fad2e1 - Achievements Research Section) */
