@@ -1568,6 +1568,41 @@ ul, ol { list-style: none; }
   margin: 0;
 }
 
+.about-connect-cta {
+  margin-top: 1.35rem;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.7rem;
+}
+
+.about-connect-text {
+  margin: 0;
+  color: #9ca3af;
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+.connect-arrow-down {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #38bdf8;
+  margin-left: 92%;
+  transition: transform var(--trans), color var(--trans);
+}
+
+.connect-arrow-down:hover {
+  color: #7dd3fc;
+  transform: translateY(4px);
+}
+
+@media (max-width: 860px) {
+  .connect-arrow-down {
+    margin-left: 0;
+  }
+}
+
 .academic-cards-stack {
   display: flex;
   flex-direction: column;
