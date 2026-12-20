@@ -1219,10 +1219,8 @@ function initParallax() {
    10. Hero Neon Ink Signature Animation
    ========================================================================== */
 function initHeroSignature() {
-  const canvas = document.getElementById('hero-neon-signature');
-  if (!canvas) return;
-  const ctx = canvas.getContext('2d');
-  if (!ctx) return;
+  const canvases = document.querySelectorAll('#hero-neon-signature, [data-signature-canvas]');
+  if (!canvases.length) return;
 
   const sampleCubic = (p0, p1, p2, p3, t) => {
     const u = 1 - t;
@@ -1258,91 +1256,97 @@ function initHeroSignature() {
     }
   });
 
-  function resize() {
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    const rect = canvas.getBoundingClientRect();
-    if (!rect.width || !rect.height) return;
-    canvas.width = rect.width * dpr;
-    canvas.height = rect.height * dpr;
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-  }
-
-  resize();
-  window.addEventListener('resize', resize, { passive: true });
-
   const DRAW_MS = 2800;
   const CYCLE_MS = 8500; // Draw in 2.8s, hold glowing, then seamlessly redraw
   const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let startTime = performance.now();
 
-  function drawSignature(progress) {
-    const w = canvas.clientWidth;
-    const h = canvas.clientHeight;
-    if (!w || !h) return;
+  canvases.forEach(canvas => {
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
 
-    ctx.clearRect(0, 0, w, h);
-
-    const scale = Math.min(w / 340, h / 112);
-    const count = Math.floor(progress * sigPoints.length);
-    if (count < 2) return;
-
-    ctx.save();
-    ctx.translate(w / 2, h / 2);
-    ctx.scale(scale, scale);
-
-    const lineGrad = ctx.createLinearGradient(-130, 0, 140, 0);
-    lineGrad.addColorStop(0, '#ffffff');
-    lineGrad.addColorStop(0.5, '#fdf0d5');
-    lineGrad.addColorStop(1, '#ffffff');
-    ctx.shadowColor = 'rgba(253, 240, 213, 0.75)';
-    ctx.shadowBlur = 12;
-
-    ctx.strokeStyle = lineGrad;
-    ctx.lineWidth = 3.1;
-    ctx.lineCap = 'round';
-    ctx.lineJoin = 'round';
-
-    ctx.beginPath();
-    for (let i = 0; i < count; i++) {
-      const pt = sigPoints[i];
-      if (pt.move || i === 0) ctx.moveTo(pt.x, pt.y);
-      else ctx.lineTo(pt.x, pt.y);
+    function resize() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const rect = canvas.getBoundingClientRect();
+      if (!rect.width || !rect.height) return;
+      canvas.width = rect.width * dpr;
+      canvas.height = rect.height * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     }
-    ctx.stroke();
 
-    if (progress < 1) {
-      const tip = sigPoints[count - 1];
-      ctx.shadowColor = '#ffffff';
-      ctx.shadowBlur = 14;
-      ctx.fillStyle = '#ffffff';
+    resize();
+    window.addEventListener('resize', resize, { passive: true });
+
+    let startTime = performance.now();
+
+    function drawSignature(progress) {
+      const w = canvas.clientWidth;
+      const h = canvas.clientHeight;
+      if (!w || !h) return;
+
+      ctx.clearRect(0, 0, w, h);
+
+      const scale = Math.min(w / 340, h / 112);
+      const count = Math.floor(progress * sigPoints.length);
+      if (count < 2) return;
+
+      ctx.save();
+      ctx.translate(w / 2, h / 2);
+      ctx.scale(scale, scale);
+
+      const lineGrad = ctx.createLinearGradient(-130, 0, 140, 0);
+      lineGrad.addColorStop(0, '#ffffff');
+      lineGrad.addColorStop(0.5, '#fdf0d5');
+      lineGrad.addColorStop(1, '#ffffff');
+      ctx.shadowColor = 'rgba(253, 240, 213, 0.75)';
+      ctx.shadowBlur = 12;
+
+      ctx.strokeStyle = lineGrad;
+      ctx.lineWidth = 3.1;
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+
       ctx.beginPath();
-      ctx.arc(tip.x, tip.y, 3.8, 0, Math.PI * 2);
-      ctx.fill();
+      for (let i = 0; i < count; i++) {
+        const pt = sigPoints[i];
+        if (pt.move || i === 0) ctx.moveTo(pt.x, pt.y);
+        else ctx.lineTo(pt.x, pt.y);
+      }
+      ctx.stroke();
+
+      if (progress < 1) {
+        const tip = sigPoints[count - 1];
+        ctx.shadowColor = '#ffffff';
+        ctx.shadowBlur = 14;
+        ctx.fillStyle = '#ffffff';
+        ctx.beginPath();
+        ctx.arc(tip.x, tip.y, 3.8, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      ctx.restore();
     }
 
-    ctx.restore();
-  }
+    if (prefersReduced) {
+      drawSignature(1);
+      return;
+    }
 
-  if (prefersReduced) {
-    drawSignature(1);
-    return;
-  }
+    const wrap = canvas.parentElement;
+    if (wrap) {
+      wrap.addEventListener('click', () => {
+        startTime = performance.now();
+      });
+    }
 
-  const wrap = canvas.parentElement;
-  if (wrap) {
-    wrap.addEventListener('click', () => {
-      startTime = performance.now();
-    });
-  }
+    function animate(now) {
+      const elapsed = (now - startTime) % CYCLE_MS;
+      const drawProgress = Math.min(elapsed / DRAW_MS, 1);
+      drawSignature(drawProgress);
+      requestAnimationFrame(animate);
+    }
 
-  function animate(now) {
-    const elapsed = (now - startTime) % CYCLE_MS;
-    const drawProgress = Math.min(elapsed / DRAW_MS, 1);
-    drawSignature(drawProgress);
     requestAnimationFrame(animate);
-  }
-
-  requestAnimationFrame(animate);
+  });
 }
 
 
