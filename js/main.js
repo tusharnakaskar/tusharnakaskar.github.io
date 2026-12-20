@@ -1257,28 +1257,19 @@ function initHeroSignature() {
   });
 
   const DRAW_MS = 2800;
-  const CYCLE_MS = 8500; // Draw in 2.8s, hold glowing, then seamlessly redraw
   const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   canvases.forEach(canvas => {
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
 
-    function resize() {
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      const rect = canvas.getBoundingClientRect();
-      if (!rect.width || !rect.height) return;
-      canvas.width = rect.width * dpr;
-      canvas.height = rect.height * dpr;
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    }
-
-    resize();
-    window.addEventListener('resize', resize, { passive: true });
-
-    let startTime = performance.now();
+    let currentProgress = 0;
+    let startTime = null;
+    let rafId = null;
+    let hasTriggered = false;
 
     function drawSignature(progress) {
+      currentProgress = progress;
       const w = canvas.clientWidth;
       const h = canvas.clientHeight;
       if (!w || !h) return;
@@ -1326,26 +1317,66 @@ function initHeroSignature() {
       ctx.restore();
     }
 
+    function resize() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const rect = canvas.getBoundingClientRect();
+      if (!rect.width || !rect.height) return;
+      canvas.width = rect.width * dpr;
+      canvas.height = rect.height * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      if (currentProgress > 0) {
+        drawSignature(currentProgress);
+      }
+    }
+
+    resize();
+    window.addEventListener('resize', resize, { passive: true });
+
     if (prefersReduced) {
       drawSignature(1);
       return;
     }
 
-    const wrap = canvas.parentElement;
-    if (wrap) {
-      wrap.addEventListener('click', () => {
-        startTime = performance.now();
-      });
-    }
-
     function animate(now) {
-      const elapsed = (now - startTime) % CYCLE_MS;
+      const elapsed = now - startTime;
       const drawProgress = Math.min(elapsed / DRAW_MS, 1);
       drawSignature(drawProgress);
-      requestAnimationFrame(animate);
+      if (drawProgress < 1) {
+        rafId = requestAnimationFrame(animate);
+      } else {
+        rafId = null;
+      }
     }
 
-    requestAnimationFrame(animate);
+    function startDraw() {
+      hasTriggered = true;
+      if (rafId !== null) {
+        cancelAnimationFrame(rafId);
+        rafId = null;
+      }
+      startTime = performance.now();
+      rafId = requestAnimationFrame(animate);
+    }
+
+    const wrap = canvas.parentElement;
+    if (wrap) {
+      wrap.addEventListener('click', startDraw);
+    }
+
+    const observeTarget = canvas.closest('#contact') || wrap || canvas;
+    if ('IntersectionObserver' in window && observeTarget) {
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting && !hasTriggered) {
+            startDraw();
+            observer.disconnect();
+          }
+        });
+      }, { threshold: 0.25 });
+      observer.observe(observeTarget);
+    } else {
+      startDraw();
+    }
   });
 }
 
