@@ -1591,11 +1591,12 @@ ul, ol { list-style: none; }
 
 .about-signature-wrap {
   display: flex;
-  justify-content: flex-start;
+  justify-content: flex-end;
+  align-self: flex-end;
   align-items: center;
   width: 240px;
   height: 68px;
-  margin: 0 0 -0.15rem 0.25rem;
+  margin: 0 0.35rem -0.15rem auto;
   cursor: pointer;
 }
 
