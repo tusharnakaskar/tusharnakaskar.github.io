@@ -1219,7 +1219,7 @@ function initParallax() {
    10. Hero Neon Ink Signature Animation
    ========================================================================== */
 function initHeroSignature() {
-  const canvases = document.querySelectorAll('#hero-neon-signature, [data-signature-canvas]');
+  const canvases = document.querySelectorAll('[data-signature-canvas]');
   if (!canvases.length) return;
 
   const sampleCubic = (p0, p1, p2, p3, t) => {
