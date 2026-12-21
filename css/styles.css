@@ -1687,9 +1687,9 @@ ul, ol { list-style: none; }
   position: absolute;
   left: 6px;
   top: 8px;
-  bottom: -6px;
+  bottom: 0;
   width: 1.5px;
-  background: linear-gradient(180deg, rgba(226, 232, 240, 0.45) 0%, rgba(226, 232, 240, 0.25) 80%, rgba(226, 232, 240, 0) 100%);
+  background: rgba(226, 232, 240, 0.42);
 }
 
 .edu-timeline-item {
