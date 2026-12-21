@@ -2846,8 +2846,10 @@ html.split-transition-active .split-curtain-right,
 .main-home .section-block {
   transform-origin: 50% 50%;
   will-change: transform, opacity;
-  transform: scale(var(--section-scale, 1));
+  transform: translate3d(0, 0, 0) scale(var(--section-scale, 1));
   opacity: var(--section-opacity, 1);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
 }
 
 /* Hero Centered Name 3D Shrink on Scroll */

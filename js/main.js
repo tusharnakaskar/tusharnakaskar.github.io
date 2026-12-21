@@ -444,28 +444,35 @@ function initScrollspy() {
   const desktopLinks = document.querySelectorAll('.nav-desktop .nav-link');
   const mobileLinks = document.querySelectorAll('.mobile-drawer .mobile-link');
 
+  let cachedTops = [];
+  let cachedWindowHeight = window.innerHeight;
+  let cachedDocHeight = document.documentElement.scrollHeight;
+  let lastActiveId = undefined;
+
+  function measure() {
+    cachedWindowHeight = window.innerHeight;
+    cachedDocHeight = document.documentElement.scrollHeight;
+    cachedTops = sections.map(sec => ({ id: sec.id, top: getElementDocTop(sec) }));
+  }
+
   function updateActive() {
     const scrollPos = window.scrollY || window.pageYOffset || document.documentElement.scrollTop || 0;
-    const windowHeight = window.innerHeight;
-    const documentHeight = document.documentElement.scrollHeight;
 
     // Check if near bottom of document - activate About button (contact section)
-    if (scrollPos + windowHeight >= documentHeight - 50) {
+    if (scrollPos + cachedWindowHeight >= cachedDocHeight - 50) {
       setActive('contact');
       return;
     }
 
     // Responsive trigger line (around 32% of viewport height, bounded between 180px and 280px)
-    const triggerOffset = Math.min(Math.max(windowHeight * 0.32, 180), 280);
+    const triggerOffset = Math.min(Math.max(cachedWindowHeight * 0.32, 180), 280);
     const triggerLine = scrollPos + triggerOffset;
 
     let currentId = null; // Stays null when in the hero section above projects
 
-    for (let i = 0; i < sections.length; i++) {
-      const section = sections[i];
-      const secDocTop = getElementDocTop(section);
-      if (triggerLine >= secDocTop) {
-        currentId = section.id;
+    for (let i = 0; i < cachedTops.length; i++) {
+      if (triggerLine >= cachedTops[i].top) {
+        currentId = cachedTops[i].id;
       }
     }
 
@@ -473,6 +480,9 @@ function initScrollspy() {
   }
 
   function setActive(id) {
+    if (id === lastActiveId) return;
+    lastActiveId = id;
+
     desktopLinks.forEach(link => {
       const href = link.getAttribute('href') || '';
       const text = link.textContent.trim().toLowerCase();
@@ -481,11 +491,7 @@ function initScrollspy() {
         href.endsWith(`#${id}`) ||
         (id === 'contact' && (href === '#contact' || href.endsWith('#contact') || text === 'about'))
       );
-      if (isMatch) {
-        link.classList.add('active');
-      } else {
-        link.classList.remove('active');
-      }
+      link.classList.toggle('active', isMatch);
     });
 
     mobileLinks.forEach(link => {
@@ -496,15 +502,11 @@ function initScrollspy() {
         href.endsWith(`#${id}`) ||
         (id === 'contact' && (href === '#contact' || href.endsWith('#contact') || text === 'about'))
       );
-      if (isMatch) {
-        link.classList.add('active');
-      } else {
-        link.classList.remove('active');
-      }
+      link.classList.toggle('active', isMatch);
     });
   }
 
-  // Smooth rAF throttling for jitter-free scroll responsiveness
+  // Smooth rAF throttling with cached layout metrics (zero scroll-frame reflows)
   let ticking = false;
   window.addEventListener('scroll', () => {
     if (!ticking) {
@@ -516,7 +518,16 @@ function initScrollspy() {
     }
   }, { passive: true });
 
-  window.addEventListener('resize', updateActive, { passive: true });
+  window.addEventListener('resize', () => {
+    measure();
+    updateActive();
+  }, { passive: true });
+  window.addEventListener('load', () => {
+    measure();
+    updateActive();
+  }, { passive: true });
+
+  measure();
   updateActive();
 }
 
@@ -645,12 +656,13 @@ function initHeaderScroll() {
   const header = document.querySelector('.site-header');
   if (!header) return;
 
+  let isScrolled = null;
   function onScroll() {
     const scrollPos = window.scrollY || window.pageYOffset || document.documentElement.scrollTop || 0;
-    if (scrollPos > 15) {
-      header.classList.add('scrolled');
-    } else {
-      header.classList.remove('scrolled');
+    const next = scrollPos > 15;
+    if (next !== isScrolled) {
+      isScrolled = next;
+      header.classList.toggle('scrolled', next);
     }
   }
 
@@ -1061,89 +1073,90 @@ function initParallax() {
   }));
 
   // Pre-measure section coordinates to eliminate layout thrashing during scroll
+  const headerEl = document.querySelector('.site-header');
+  let cachedVh = window.innerHeight;
+  let cachedHeaderHeight = headerEl ? headerEl.offsetHeight : 72;
+
   function measureLayout() {
+    cachedVh = window.innerHeight;
+    cachedHeaderHeight = headerEl ? headerEl.offsetHeight : 72;
     sectionData.forEach(item => {
       item.top = getElementDocTop(item.sec);
       item.height = item.sec.offsetHeight;
     });
   }
 
+  // Dirty-checking helper so style properties are only mutated when changed
+  const lastVars = new WeakMap();
+  function setVar(el, prop, value) {
+    if (!el) return;
+    let map = lastVars.get(el);
+    if (!map) {
+      map = Object.create(null);
+      lastVars.set(el, map);
+    }
+    if (map[prop] !== value) {
+      map[prop] = value;
+      el.style.setProperty(prop, value);
+    }
+  }
+
   measureLayout();
 
-  // Kinetic damped smoothing loop state
-  let currentScrollY = window.scrollY || window.pageYOffset || 0;
-  let targetScrollY = currentScrollY;
-  let isTicking = false;
+  function easeOutCubic(t) {
+    return 1 - Math.pow(1 - t, 3);
+  }
 
   function render(scrollY) {
-    const vh = window.innerHeight;
-    const header = document.querySelector('.site-header');
-    const headerHeight = header ? header.offsetHeight : 72;
+    const vh = cachedVh;
+    const headerHeight = cachedHeaderHeight;
     const availableHeight = vh - headerHeight;
     const visualMiddle = headerHeight + availableHeight / 2;
     const viewportCenter = scrollY + visualMiddle;
 
-    // A. Hero Section 3D Recede & Name Shrinking (Vice Versa)
+    // A. Hero Section 3D Recede & Name Shrinking (synced 1:1 with scroll)
     if (heroSection) {
-      if (scrollY <= vh * 1.35) {
-        // Starts transition immediately as scrolling begins from top (no delay)
-        let p = 0;
-        if (scrollY > 25) {
-          p = Math.min(1.0, (scrollY - 25) / (vh * 0.55));
-        }
-
-        // 1. Name shrinks smoothly into 3D backward depth on scroll
-        const nameScale = (1.0 - p * 0.54).toFixed(3);
-        const nameY = (p * 40).toFixed(1);
-        const nameOpacity = Math.max(0, 1.0 - p * 1.25).toFixed(3);
-
-        if (heroName) {
-          heroName.style.setProperty('--name-scale', nameScale);
-          heroName.style.setProperty('--name-y', `${nameY}px`);
-          heroName.style.setProperty('--name-opacity', nameOpacity);
-        }
-
-        // 2. Below text (role, bio, skills) steps forward in sync
-        const roleScale = (1.0 + p * 0.02).toFixed(3);
-        const roleY = (p * 50).toFixed(1);
-        const roleOpacity = Math.max(0, 1.0 - p * 1.15).toFixed(3);
-
-        if (heroRole) {
-          heroRole.style.setProperty('--role-scale', roleScale);
-          heroRole.style.setProperty('--role-y', `${roleY}px`);
-          heroRole.style.setProperty('--role-opacity', roleOpacity);
-        }
-
-        if (heroBio) {
-          heroBio.style.setProperty('--role-scale', roleScale);
-          heroBio.style.setProperty('--role-y', `${roleY}px`);
-          heroBio.style.setProperty('--role-opacity', roleOpacity);
-        }
-
-        if (heroSkills) {
-          heroSkills.style.setProperty('--role-scale', roleScale);
-          heroSkills.style.setProperty('--role-y', `${(p * 45).toFixed(1)}px`);
-          heroSkills.style.setProperty('--role-opacity', roleOpacity);
-        }
-
-        if (heroPill) {
-          heroPill.style.transform = `translate3d(0, ${(p * 20).toFixed(1)}px, 0)`;
-          heroPill.style.opacity = Math.max(0, 1.0 - p * 1.35).toFixed(3);
-        }
-
-        const heroSectionOpacity = Math.max(0, 1.0 - p * 1.15).toFixed(3);
-        heroSection.style.setProperty('--section-opacity', heroSectionOpacity);
-      } else {
-        if (heroSection.style.getPropertyValue('--section-opacity') !== '0') {
-          heroSection.style.setProperty('--section-opacity', '0');
-        }
+      let rawP = 0;
+      if (scrollY > 20) {
+        rawP = Math.min(1.0, (scrollY - 20) / (vh * 0.6));
       }
+      const p = easeOutCubic(rawP);
+
+      const nameScale = (1.0 - p * 0.45).toFixed(3);
+      const nameY = (p * 36).toFixed(1);
+      const nameOpacity = Math.max(0, 1.0 - rawP * 1.2).toFixed(3);
+
+      setVar(heroName, '--name-scale', nameScale);
+      setVar(heroName, '--name-y', `${nameY}px`);
+      setVar(heroName, '--name-opacity', nameOpacity);
+
+      const roleScale = (1.0 + p * 0.02).toFixed(3);
+      const roleY = (p * 42).toFixed(1);
+      const roleOpacity = Math.max(0, 1.0 - rawP * 1.15).toFixed(3);
+
+      setVar(heroRole, '--role-scale', roleScale);
+      setVar(heroRole, '--role-y', `${roleY}px`);
+      setVar(heroRole, '--role-opacity', roleOpacity);
+
+      setVar(heroBio, '--role-scale', roleScale);
+      setVar(heroBio, '--role-y', `${roleY}px`);
+      setVar(heroBio, '--role-opacity', roleOpacity);
+
+      setVar(heroSkills, '--role-scale', roleScale);
+      setVar(heroSkills, '--role-y', `${(p * 38).toFixed(1)}px`);
+      setVar(heroSkills, '--role-opacity', roleOpacity);
+
+      if (heroPill) {
+        const pillOpacity = Math.max(0, 1.0 - rawP * 1.3).toFixed(3);
+        const pillTransform = `translate3d(0, ${(p * 20).toFixed(1)}px, 0)`;
+        if (heroPill.style.transform !== pillTransform) heroPill.style.transform = pillTransform;
+        if (heroPill.style.opacity !== pillOpacity) heroPill.style.opacity = pillOpacity;
+      }
+
+      setVar(heroSection, '--section-opacity', Math.max(0, 1.0 - rawP * 1.15).toFixed(3));
     }
 
-    // B. Sections Middle-Aligned Parallax:
-    // When centered in middle, section is in 100% original crisp look (scale 1.0, opacity 1.0).
-    // The transition begins immediately from that point as you scroll away (no delay).
-    // All cards stay strictly level in the same horizontal line without vertical shifts.
+    // B. Sections Middle-Aligned Parallax (clamped smoothly with zero off-screen stale state)
     for (let i = 0; i < sectionData.length; i++) {
       const item = sectionData[i];
       let dist = 0;
@@ -1163,56 +1176,46 @@ function initParallax() {
         }
       }
 
-      // Only calculate if in or near viewport
-      if (Math.abs(dist) < vh * 0.95 + item.height / 2) {
-        const absDist = Math.abs(dist);
-        let secScale = 1.0;
-        let secOpacity = 1.0;
+      const absDist = Math.abs(dist);
+      let secScale = '1';
+      let secOpacity = '1';
 
-        // Transition starts immediately as scrolling begins away from middle (no delay)
-        if (absDist > 25) {
-          const norm = Math.min(1.0, (absDist - 25) / (availableHeight * 0.58));
-          secScale = (1.0 - norm * 0.12).toFixed(3);
-          secOpacity = Math.max(0.20, 1.0 - norm * 0.80).toFixed(3);
-        }
-
-        item.sec.style.setProperty('--section-scale', secScale);
-        item.sec.style.setProperty('--section-opacity', secOpacity);
+      if (absDist > 25) {
+        const rawNorm = Math.min(1.0, (absDist - 25) / (availableHeight * 0.65));
+        const norm = easeOutCubic(rawNorm);
+        secScale = (1.0 - norm * 0.08).toFixed(3);
+        secOpacity = Math.max(0.28, 1.0 - norm * 0.72).toFixed(3);
       }
+
+      setVar(item.sec, '--section-scale', secScale);
+      setVar(item.sec, '--section-opacity', secOpacity);
     }
   }
 
-  // Liquid kinetic smoothing animation loop
-  function loop() {
-    const diff = targetScrollY - currentScrollY;
-
-    if (Math.abs(diff) > 0.08) {
-      currentScrollY += diff * 0.22;
-      render(currentScrollY);
-      requestAnimationFrame(loop);
-    } else {
-      currentScrollY = targetScrollY;
-      render(currentScrollY);
-      isTicking = false;
-    }
-  }
-
+  // Direct frame-synced rAF throttling (eliminates rubber-band lag & fluctuation during fast scroll)
+  let rafPending = false;
   function onScroll() {
-    targetScrollY = window.scrollY || window.pageYOffset || document.documentElement.scrollTop || 0;
-    if (!isTicking) {
-      isTicking = true;
-      requestAnimationFrame(loop);
+    if (!rafPending) {
+      rafPending = true;
+      requestAnimationFrame(() => {
+        const y = window.scrollY || window.pageYOffset || document.documentElement.scrollTop || 0;
+        render(y);
+        rafPending = false;
+      });
     }
   }
 
   window.addEventListener('scroll', onScroll, { passive: true });
-
   window.addEventListener('resize', () => {
     measureLayout();
     onScroll();
   }, { passive: true });
+  window.addEventListener('load', () => {
+    measureLayout();
+    onScroll();
+  }, { passive: true });
 
-  render(currentScrollY);
+  render(window.scrollY || window.pageYOffset || document.documentElement.scrollTop || 0);
 }
 
 /* ==========================================================================
