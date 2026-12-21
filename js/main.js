@@ -1233,28 +1233,50 @@ function initHeroSignature() {
     };
   };
 
-  // Stylized cursive signature stroke segments for "Tushar N."
+  // Traced handwritten cursive signature for "Tushar N" + sweeping underline
   const rawSegments = [
-    [{ x: -130, y: -28 }, { x: -125, y: -32 }, { x: -85, y: -36 }, { x: -75, y: -34 }],
-    [{ x: -102, y: -32 }, { x: -108, y: -5 }, { x: -115, y: 18 }, { x: -118, y: 26 }],
-    [{ x: -95, y: 8 }, { x: -85, y: 22 }, { x: -75, y: 22 }, { x: -68, y: 6 }],
-    [{ x: -68, y: 6 }, { x: -60, y: 24 }, { x: -48, y: 20 }, { x: -42, y: 8 }],
-    [{ x: -42, y: 8 }, { x: -30, y: -25 }, { x: -24, y: -28 }, { x: -28, y: 18 }],
-    [{ x: -28, y: 18 }, { x: -20, y: 2 }, { x: -10, y: 2 }, { x: -8, y: 18 }],
-    [{ x: -8, y: 18 }, { x: 4, y: 4 }, { x: 16, y: 6 }, { x: 20, y: 18 }],
-    [{ x: 20, y: 18 }, { x: 32, y: 4 }, { x: 42, y: 16 }, { x: 52, y: 12 }],
-    [{ x: 68, y: 20 }, { x: 76, y: -22 }, { x: 86, y: -22 }, { x: 92, y: 18 }],
-    [{ x: 92, y: 18 }, { x: 102, y: -20 }, { x: 112, y: -22 }, { x: 118, y: 16 }],
-    [{ x: 118, y: 16 }, { x: 132, y: 10 }, { x: 145, y: 18 }, { x: 135, y: 28 }],
-    [{ x: -125, y: 46 }, { x: -30, y: 40 }, { x: 65, y: 38 }, { x: 140, y: 44 }]
+    // T crossbar
+    { move: true,  pts: [{ x: 8.2, y: 11.8 }, { x: 17.0, y: 10.2 }, { x: 27.0, y: 8.8 }, { x: 36.8, y: 8.0 }] },
+    // T stem
+    { move: true,  pts: [{ x: 24.8, y: 9.6 }, { x: 22.0, y: 18.2 }, { x: 17.8, y: 28.8 }, { x: 14.2, y: 37.8 }] },
+    // u
+    { move: true,  pts: [{ x: 26.5, y: 20.6 }, { x: 22.2, y: 30.8 }, { x: 27.0, y: 32.6 }, { x: 33.6, y: 20.8 }] },
+    { move: false, pts: [{ x: 33.6, y: 20.8 }, { x: 31.2, y: 26.8 }, { x: 30.2, y: 31.2 }, { x: 33.6, y: 29.8 }] },
+    // s
+    { move: false, pts: [{ x: 33.6, y: 29.8 }, { x: 37.5, y: 26.2 }, { x: 41.2, y: 20.6 }, { x: 42.0, y: 19.6 }] },
+    { move: false, pts: [{ x: 42.0, y: 19.6 }, { x: 39.2, y: 19.0 }, { x: 38.2, y: 22.0 }, { x: 40.2, y: 24.4 }] },
+    { move: false, pts: [{ x: 40.2, y: 24.4 }, { x: 42.2, y: 26.8 }, { x: 41.2, y: 30.5 }, { x: 36.8, y: 29.6 }] },
+    // h
+    { move: true,  pts: [{ x: 44.2, y: 27.6 }, { x: 50.2, y: 21.8 }, { x: 56.2, y: 13.8 }, { x: 54.6, y: 8.6 }] },
+    { move: false, pts: [{ x: 54.6, y: 8.6 }, { x: 53.2, y: 6.8 }, { x: 49.8, y: 11.4 }, { x: 46.6, y: 22.0 }] },
+    { move: false, pts: [{ x: 46.6, y: 22.0 }, { x: 45.6, y: 25.5 }, { x: 44.8, y: 28.8 }, { x: 45.0, y: 29.8 }] },
+    { move: false, pts: [{ x: 45.0, y: 29.8 }, { x: 47.8, y: 22.4 }, { x: 52.0, y: 18.8 }, { x: 53.5, y: 21.4 }] },
+    { move: false, pts: [{ x: 53.5, y: 21.4 }, { x: 54.0, y: 24.5 }, { x: 51.0, y: 29.6 }, { x: 54.2, y: 29.5 }] },
+    // a
+    { move: false, pts: [{ x: 54.2, y: 29.5 }, { x: 58.0, y: 27.0 }, { x: 63.5, y: 19.6 }, { x: 65.2, y: 21.4 }] },
+    { move: false, pts: [{ x: 65.2, y: 21.4 }, { x: 61.5, y: 18.8 }, { x: 56.2, y: 24.0 }, { x: 56.8, y: 28.8 }] },
+    { move: false, pts: [{ x: 56.8, y: 28.8 }, { x: 57.6, y: 31.4 }, { x: 62.2, y: 29.0 }, { x: 65.8, y: 21.2 }] },
+    { move: false, pts: [{ x: 65.8, y: 21.2 }, { x: 63.6, y: 26.8 }, { x: 62.5, y: 30.8 }, { x: 65.8, y: 29.2 }] },
+    // r
+    { move: false, pts: [{ x: 65.8, y: 29.2 }, { x: 68.4, y: 26.2 }, { x: 71.8, y: 20.4 }, { x: 73.2, y: 20.0 }] },
+    { move: false, pts: [{ x: 73.2, y: 20.0 }, { x: 72.0, y: 23.2 }, { x: 70.2, y: 27.2 }, { x: 69.4, y: 29.5 }] },
+    { move: true,  pts: [{ x: 72.2, y: 21.4 }, { x: 75.0, y: 20.8 }, { x: 78.4, y: 21.0 }, { x: 81.6, y: 21.2 }] },
+    // N
+    { move: true,  pts: [{ x: 91.8, y: 29.6 }, { x: 95.0, y: 19.6 }, { x: 98.2, y: 10.6 }, { x: 100.4, y: 9.2 }] },
+    { move: false, pts: [{ x: 100.4, y: 9.2 }, { x: 102.6, y: 11.4 }, { x: 105.0, y: 22.8 }, { x: 108.2, y: 27.8 }] },
+    { move: false, pts: [{ x: 108.2, y: 27.8 }, { x: 110.2, y: 29.8 }, { x: 112.4, y: 26.6 }, { x: 114.2, y: 18.8 }] },
+    { move: false, pts: [{ x: 114.2, y: 18.8 }, { x: 115.6, y: 13.0 }, { x: 116.4, y: 9.6 }, { x: 116.8, y: 8.2 }] },
+    // Underline
+    { move: true,  pts: [{ x: 42.8, y: 42.6 }, { x: 68.0, y: 36.2 }, { x: 103.0, y: 32.8 }, { x: 131.0, y: 35.6 }] }
   ];
 
   const sigPoints = [];
-  rawSegments.forEach((seg, sIdx) => {
-    const steps = 22;
+  rawSegments.forEach(seg => {
+    const p = seg.pts;
+    const steps = 16;
     for (let i = 0; i <= steps; i++) {
-      const pt = sampleCubic(seg[0], seg[1], seg[2], seg[3], i / steps);
-      pt.move = i === 0 && (sIdx === 0 || sIdx === 1 || sIdx === 8 || sIdx === 11);
+      const pt = sampleCubic(p[0], p[1], p[2], p[3], i / steps);
+      pt.move = i === 0 && seg.move;
       sigPoints.push(pt);
     }
   });
@@ -1279,23 +1301,24 @@ function initHeroSignature() {
 
       ctx.clearRect(0, 0, w, h);
 
-      const scale = Math.min(w / 340, h / 128);
+      const scale = Math.min(w / 148, h / 52);
       const count = Math.floor(progress * sigPoints.length);
       if (count < 2) return;
 
       ctx.save();
-      ctx.translate(w / 2, h / 2 - 3);
+      ctx.translate(w / 2, h / 2 + 1);
       ctx.scale(scale, scale);
+      ctx.translate(-69.6, -25.4);
 
-      const lineGrad = ctx.createLinearGradient(-130, 0, 140, 0);
+      const lineGrad = ctx.createLinearGradient(8, 0, 131, 0);
       lineGrad.addColorStop(0, '#ffffff');
       lineGrad.addColorStop(0.5, '#fdf0d5');
       lineGrad.addColorStop(1, '#ffffff');
-      ctx.shadowColor = 'rgba(253, 240, 213, 0.75)';
-      ctx.shadowBlur = 12;
+      ctx.shadowColor = 'rgba(253, 240, 213, 0.72)';
+      ctx.shadowBlur = 10;
 
       ctx.strokeStyle = lineGrad;
-      ctx.lineWidth = 3.1;
+      ctx.lineWidth = 2.0;
       ctx.lineCap = 'round';
       ctx.lineJoin = 'round';
 
@@ -1310,10 +1333,10 @@ function initHeroSignature() {
       if (progress < 1) {
         const tip = sigPoints[count - 1];
         ctx.shadowColor = '#ffffff';
-        ctx.shadowBlur = 14;
+        ctx.shadowBlur = 12;
         ctx.fillStyle = '#ffffff';
         ctx.beginPath();
-        ctx.arc(tip.x, tip.y, 3.8, 0, Math.PI * 2);
+        ctx.arc(tip.x, tip.y, 2.2, 0, Math.PI * 2);
         ctx.fill();
       }
 

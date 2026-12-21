@@ -1646,7 +1646,7 @@ ul, ol { list-style: none; }
   justify-content: flex-end;
   width: 222px;
   height: 70px;
-  margin: -34px -9px -12px auto;
+  margin: -34px -3px -12px auto;
   flex-shrink: 0;
   cursor: pointer;
 }
