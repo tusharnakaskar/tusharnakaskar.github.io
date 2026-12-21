@@ -1578,6 +1578,44 @@ ul, ol { list-style: none; }
   margin-bottom: 1.35rem;
 }
 
+.contact-location-meta {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-top: 0.4rem;
+  font-size: 0.92rem;
+  font-weight: 500;
+  color: #cbd5e1;
+}
+
+.loc-pin {
+  width: 15px;
+  height: 15px;
+  color: #ef4444;
+  flex-shrink: 0;
+}
+
+.loc-sep {
+  color: rgba(255, 255, 255, 0.35);
+  margin: 0 0.25rem;
+}
+
+.loc-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--green);
+  box-shadow: 0 0 8px rgba(16, 185, 129, 0.75);
+  display: inline-block;
+  margin-right: 0.1rem;
+  animation: pulse-dot 2s ease-in-out infinite;
+}
+
+.loc-status {
+  color: #e2e8f0;
+}
+
 .academic-cards-stack {
   display: flex;
   flex-direction: column;
