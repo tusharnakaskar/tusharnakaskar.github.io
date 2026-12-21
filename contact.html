@@ -55,7 +55,9 @@
   <header class="site-header">
     <div class="header-inner">
       <a href="index.html" class="brand-logo" aria-label="Tushar Nakaskar Homepage">
-        <span class="brand-text">tn_portfolio</span>
+        <span class="nav-signature-wrap" aria-hidden="true">
+          <canvas class="nav-neon-signature" data-signature-canvas></canvas>
+        </span>
       </a>
 
       <!-- Desktop Nav -->
@@ -100,17 +102,12 @@
           <!-- Left: About & Summary -->
           <div class="contact-about-text">
             <h3 class="academic-title">About</h3>
-            <div class="about-location-sig-row">
-              <div class="about-meta-row about-location-row">
-                <svg class="loc-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/>
-                  <circle cx="12" cy="10" r="3"/>
-                </svg>
-                <span>Pune, Maharashtra</span>
-              </div>
-              <div class="about-signature-wrap" aria-hidden="true" title="Click to replay signature">
-                <canvas class="about-neon-signature" data-signature-canvas></canvas>
-              </div>
+            <div class="about-meta-row about-location-row">
+              <svg class="loc-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/>
+                <circle cx="12" cy="10" r="3"/>
+              </svg>
+              <span>Pune, Maharashtra</span>
             </div>
             <p class="about-summary-desc">
               Developing expertise in Java-based backend systems, REST API development, and relational databases. Interested in scalable architecture, efficient data handling, clean code practices, and building software that solves real-world problems.

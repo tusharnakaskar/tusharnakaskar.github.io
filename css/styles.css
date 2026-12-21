@@ -307,6 +307,21 @@ ul, ol { list-style: none; }
   display: inline-block;
 }
 
+.nav-signature-wrap {
+  display: inline-flex;
+  align-items: center;
+  width: 162px;
+  height: 52px;
+  flex-shrink: 0;
+  margin-left: -10px;
+}
+
+.nav-neon-signature {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
 /* Desktop nav */
 .nav-desktop {
   display: flex;
@@ -1588,19 +1603,9 @@ ul, ol { list-style: none; }
   color: #cbd5e1;
 }
 
-.about-location-sig-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 0.25rem 0;
-  margin: -0.35rem 0 0.9rem 0;
-}
-
 .about-location-row {
-  margin: 0;
+  margin: -0.35rem 0 0.9rem 0;
   color: #ffffff;
-  flex-shrink: 0;
 }
 
 .about-status-row {
@@ -1758,6 +1763,11 @@ ul, ol { list-style: none; }
 }
 
 @media (max-width: 600px) {
+  .nav-signature-wrap {
+    width: 136px;
+    height: 44px;
+    margin-left: -8px;
+  }
   .academic-card-box {
     padding: 0.75rem 1rem;
   }
