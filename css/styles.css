@@ -1634,8 +1634,8 @@ ul, ol { list-style: none; }
   align-self: flex-end;
   align-items: center;
   width: 240px;
-  height: 62px;
-  margin: 0 0.35rem -0.1rem auto;
+  height: 58px;
+  margin: 1.25rem 0.35rem auto auto;
   cursor: pointer;
 }
 
@@ -1734,6 +1734,11 @@ ul, ol { list-style: none; }
   }
 
   .about-status-row {
+    margin-bottom: 0;
+  }
+
+  .about-signature-wrap {
+    margin-top: 0;
     margin-bottom: 0;
   }
 }
