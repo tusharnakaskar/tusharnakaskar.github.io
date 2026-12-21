@@ -1644,9 +1644,9 @@ ul, ol { list-style: none; }
   display: flex;
   align-items: center;
   justify-content: flex-end;
-  width: 172px;
-  height: 54px;
-  margin: -16px -3px -14px auto;
+  width: 222px;
+  height: 70px;
+  margin: -34px -9px -12px auto;
   flex-shrink: 0;
   cursor: pointer;
 }
@@ -1751,6 +1751,8 @@ ul, ol { list-style: none; }
   }
 
   .about-signature-wrap {
+    width: 172px;
+    height: 54px;
     margin: -12px 0 -12px auto;
   }
 }
