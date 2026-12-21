@@ -1243,7 +1243,7 @@ function initHeroSignature() {
     [{ x: 68, y: 20 }, { x: 76, y: -22 }, { x: 86, y: -22 }, { x: 92, y: 18 }],
     [{ x: 92, y: 18 }, { x: 102, y: -20 }, { x: 112, y: -22 }, { x: 118, y: 16 }],
     [{ x: 118, y: 16 }, { x: 132, y: 10 }, { x: 145, y: 18 }, { x: 135, y: 28 }],
-    [{ x: -125, y: 36 }, { x: -30, y: 30 }, { x: 65, y: 28 }, { x: 140, y: 34 }]
+    [{ x: -125, y: 44 }, { x: -30, y: 42 }, { x: 65, y: 42 }, { x: 140, y: 45 }]
   ];
 
   const sigPoints = [];
@@ -1276,12 +1276,12 @@ function initHeroSignature() {
 
       ctx.clearRect(0, 0, w, h);
 
-      const scale = Math.min(w / 340, h / 112);
+      const scale = Math.min(w / 340, h / 128);
       const count = Math.floor(progress * sigPoints.length);
       if (count < 2) return;
 
       ctx.save();
-      ctx.translate(w / 2, h / 2);
+      ctx.translate(w / 2, h / 2 - 3);
       ctx.scale(scale, scale);
 
       const lineGrad = ctx.createLinearGradient(-130, 0, 140, 0);
