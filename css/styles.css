@@ -1579,14 +1579,20 @@ ul, ol { list-style: none; }
 }
 
 .contact-location-meta {
-  display: inline-flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 0.45rem;
-  margin-top: 0.4rem;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.3rem;
+  margin-top: 0.45rem;
   font-size: 0.92rem;
   font-weight: 500;
   color: #cbd5e1;
+}
+
+.loc-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
 }
 
 .loc-pin {
@@ -1608,7 +1614,7 @@ ul, ol { list-style: none; }
   background: var(--green);
   box-shadow: 0 0 8px rgba(16, 185, 129, 0.75);
   display: inline-block;
-  margin-right: 0.1rem;
+  margin: 0 4px;
   animation: pulse-dot 2s ease-in-out infinite;
 }
 
