@@ -1569,7 +1569,7 @@ ul, ol { list-style: none; }
 }
 
 .about-connect-text {
-  margin-top: 1.25rem;
+  margin-top: 2.1rem;
   color: #ffffff;
   font-weight: 600;
 }
@@ -1589,6 +1589,7 @@ ul, ol { list-style: none; }
 
 .about-location-row {
   margin: -0.35rem 0 0.9rem 0;
+  color: #ffffff;
 }
 
 .about-status-row {
@@ -1614,7 +1615,8 @@ ul, ol { list-style: none; }
 }
 
 .loc-status {
-  color: #e2e8f0;
+  color: #ffffff;
+  font-weight: 600;
 }
 
 .academic-cards-stack {
