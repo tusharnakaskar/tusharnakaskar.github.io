@@ -1570,6 +1570,8 @@ ul, ol { list-style: none; }
 
 .about-connect-text {
   margin-top: 1.25rem;
+  color: #ffffff;
+  font-weight: 600;
 }
 
 .contact-page-header {
