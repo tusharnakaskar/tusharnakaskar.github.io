@@ -1583,7 +1583,9 @@ ul, ol { list-style: none; }
   flex-direction: column;
   align-items: flex-start;
   gap: 0.3rem;
-  margin-top: 0.45rem;
+  width: 100%;
+  max-width: 960px;
+  margin: 0.45rem auto 0;
   font-size: 0.92rem;
   font-weight: 500;
   color: #cbd5e1;
@@ -2424,6 +2426,10 @@ html.split-transition-active .split-curtain-right,
 
 #contact .section-header-compact {
   margin-bottom: 1.35rem;
+}
+
+#contact .section-header-compact > div {
+  width: 100%;
 }
 
 #contact .contact-unified-panel {
