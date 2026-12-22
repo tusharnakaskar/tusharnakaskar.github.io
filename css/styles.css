@@ -1652,8 +1652,10 @@ ul, ol { list-style: none; }
 }
 
 .edu-timeline-icon {
-  width: 26px;
-  height: 26px;
+  width: 32px;
+  height: auto;
+  object-fit: contain;
+  display: block;
   color: #ffffff;
   flex-shrink: 0;
 }
