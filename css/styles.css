@@ -1340,17 +1340,17 @@ ul, ol { list-style: none; }
   gap: 0.45rem;
 }
 .cta-prompt {
-  color: #06e5f5;
+  color: #45f5ad;
   margin-right: 0.2rem;
 }
 .cta-word {
   color: #ffffff;
 }
-.cta-dot {
-  color: #6ea8b8;
+.cta-compile-accent {
+  color: #13f9f9;
 }
 .cta-commit-accent {
-  color: #06e5f5;
+  color: #e18cff;
 }
 .cta-strip-text p {
   font-size: 0.94rem;
@@ -1371,7 +1371,7 @@ ul, ol { list-style: none; }
   gap: 0.55rem;
   padding: 0.72rem 1.35rem;
   border-radius: 10px;
-  background: #d796ff;
+  background: #d57dff;
   color: #0c0a14 !important;
   font-family: 'Plus Jakarta Sans', var(--font-sans);
   font-size: 0.92rem;
