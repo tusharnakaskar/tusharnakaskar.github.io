@@ -1595,7 +1595,9 @@ ul, ol { list-style: none; }
 }
 
 .about-location-row {
-  margin: 0 0 0.9rem 0;
+  font-size: 1.06rem;
+  font-weight: 600;
+  margin: 0.55rem 0 0.45rem 0;
   color: #ffffff;
 }
 
@@ -1605,8 +1607,8 @@ ul, ol { list-style: none; }
 }
 
 .loc-pin {
-  width: 15px;
-  height: 15px;
+  width: 18px;
+  height: 18px;
   color: #ef4444;
   flex-shrink: 0;
 }
