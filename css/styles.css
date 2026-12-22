@@ -1652,8 +1652,8 @@ ul, ol { list-style: none; }
 }
 
 .edu-timeline-icon {
-  width: 22px;
-  height: 22px;
+  width: 26px;
+  height: 26px;
   color: #ffffff;
   flex-shrink: 0;
 }
@@ -1672,7 +1672,7 @@ ul, ol { list-style: none; }
   display: flex;
   flex-direction: column;
   gap: 1.25rem;
-  margin-left: 0.4rem;
+  margin-left: 1rem;
   padding-left: 1.75rem;
 }
 
@@ -1705,7 +1705,7 @@ ul, ol { list-style: none; }
 
 .edu-timeline-period {
   display: block;
-  font-size: 0.72rem;
+  font-size: 0.76rem;
   font-weight: 500;
   letter-spacing: 0.14em;
   color: rgba(226, 232, 240, 0.72);
@@ -1714,7 +1714,7 @@ ul, ol { list-style: none; }
 }
 
 .edu-timeline-degree {
-  font-size: 0.94rem;
+  font-size: 0.99rem;
   font-weight: 700;
   color: #ffffff;
   margin: 0 0 0.28rem 0;
@@ -1722,7 +1722,7 @@ ul, ol { list-style: none; }
 }
 
 .edu-timeline-inst {
-  font-size: 0.81rem;
+  font-size: 0.85rem;
   font-weight: 400;
   color: #e2e8f0;
   margin: 0;
@@ -1907,6 +1907,7 @@ ul, ol { list-style: none; }
   display: flex;
   flex-direction: column;
   gap: 1.15rem;
+  margin-top: -0.95rem;
 }
 
 .contact-channels-heading {
@@ -1951,7 +1952,7 @@ ul, ol { list-style: none; }
 
 .platform-icon-gmail {
   width: auto;
-  height: 18px;
+  height: 14.5px;
   max-height: none;
   position: relative;
   top: 0;
