@@ -1659,7 +1659,7 @@ ul, ol { list-style: none; }
 }
 
 .edu-timeline-heading {
-  font-size: 1.25rem;
+  font-size: 1.42rem;
   font-weight: 700;
   color: #ffffff;
   margin: 0;
@@ -1704,7 +1704,7 @@ ul, ol { list-style: none; }
 
 .edu-timeline-period {
   display: block;
-  font-size: 0.78rem;
+  font-size: 0.72rem;
   font-weight: 500;
   letter-spacing: 0.14em;
   color: rgba(226, 232, 240, 0.72);
@@ -1713,7 +1713,7 @@ ul, ol { list-style: none; }
 }
 
 .edu-timeline-degree {
-  font-size: 1.02rem;
+  font-size: 0.94rem;
   font-weight: 700;
   color: #ffffff;
   margin: 0 0 0.28rem 0;
@@ -1721,7 +1721,7 @@ ul, ol { list-style: none; }
 }
 
 .edu-timeline-inst {
-  font-size: 0.87rem;
+  font-size: 0.81rem;
   font-weight: 400;
   color: #e2e8f0;
   margin: 0;
