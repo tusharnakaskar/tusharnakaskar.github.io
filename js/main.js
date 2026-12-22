@@ -1267,7 +1267,7 @@ function initHeroSignature() {
     { move: false, pts: [{ x: 108.0, y: 28.0 }, { x: 110.2, y: 29.8 }, { x: 112.4, y: 26.6 }, { x: 114.2, y: 18.8 }] },
     { move: false, pts: [{ x: 114.2, y: 18.8 }, { x: 115.6, y: 13.0 }, { x: 116.4, y: 9.6 }, { x: 116.8, y: 8.2 }] },
     // Underline
-    { move: true,  pts: [{ x: 42.6, y: 42.6 }, { x: 68.0, y: 36.0 }, { x: 103.5, y: 32.8 }, { x: 131.2, y: 35.6 }] }
+    { move: true,  pts: [{ x: 42.6, y: 47.2 }, { x: 68.0, y: 40.6 }, { x: 103.5, y: 37.4 }, { x: 131.2, y: 40.2 }] }
   ];
 
   const sigPoints = [];
@@ -1301,14 +1301,14 @@ function initHeroSignature() {
 
       ctx.clearRect(0, 0, w, h);
 
-      const scale = Math.min(w / 146, h / 50);
+      const scale = Math.min(w / 146, h / 56);
       const count = Math.floor(progress * sigPoints.length);
       if (count < 2) return;
 
       ctx.save();
       ctx.translate(w / 2, h / 2 + 1);
       ctx.scale(scale, scale);
-      ctx.translate(-69.6, -25.4);
+      ctx.translate(-69.6, -27.4);
 
       const lineGrad = ctx.createLinearGradient(8, 0, 131, 0);
       lineGrad.addColorStop(0, '#ffffff');
