@@ -352,30 +352,22 @@ ul, ol { list-style: none; }
   font-weight: 600;
 }
 
-/* About navigation button: solid #6c2d59 with subtle glow all the time */
-.nav-btn-about {
+/* Resume navigation button: outline border only in #a8478c */
+.nav-btn-resume {
   color: #ffffff !important;
   font-weight: 600;
   padding: 0.45rem 1.05rem;
   border-radius: var(--radius-sm);
-  background: #6c2d59;
+  background: transparent;
   border: 1px solid #a8478c;
-  box-shadow: 0 0 15px rgba(108, 45, 89, 0.8);
   transition: all 250ms ease;
 }
-.nav-btn-about:hover {
+.nav-btn-resume:hover {
   color: #ffffff !important;
-  background: #7c3466;
+  background: transparent;
   border-color: #b8529a;
-  box-shadow: 0 0 18px rgba(108, 45, 89, 0.9), 0 0 4px rgba(255, 255, 255, 0.2);
+  box-shadow: 0 0 12px rgba(168, 71, 140, 0.45);
   transform: translateY(-1px);
-}
-.nav-btn-about.active {
-  color: #ffffff !important;
-  background: #6c2d59;
-  border-color: #a8478c;
-  box-shadow: 0 0 15px rgba(108, 45, 89, 0.8);
-  font-weight: 600;
 }
 
 /* Resume CTA nav link (Steel Blue / Deep Space Blue Accent) */
@@ -456,20 +448,19 @@ ul, ol { list-style: none; }
   font-weight: 600;
 }
 
-/* About mobile button */
-.mobile-btn-about {
+/* Resume mobile button */
+.mobile-btn-resume {
   color: #ffffff !important;
   font-weight: 600;
-  background: #6c2d59;
+  background: transparent;
   border: 1px solid #a8478c;
-  box-shadow: 0 0 14px rgba(108, 45, 89, 0.75);
 }
-.mobile-btn-about:hover,
-.mobile-btn-about.active {
+.mobile-btn-resume:hover,
+.mobile-btn-resume.active {
   color: #ffffff !important;
-  background: #6c2d59;
-  border-color: #a8478c;
-  box-shadow: 0 0 14px rgba(108, 45, 89, 0.75);
+  background: transparent;
+  border-color: #b8529a;
+  box-shadow: 0 0 10px rgba(168, 71, 140, 0.4);
 }
 
 /* --------------------------------------------------------------------------
