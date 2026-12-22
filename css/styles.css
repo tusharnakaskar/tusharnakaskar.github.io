@@ -1301,30 +1301,103 @@ ul, ol { list-style: none; }
 
 /* Home Connect CTA Strip */
 .home-cta-strip {
-  background: linear-gradient(135deg, rgba(0, 48, 73, 0.70), var(--bg-surface));
-  border: 1px solid rgba(102, 155, 188, 0.28);
-  border-radius: var(--radius-lg);
-  padding: 2rem 2.25rem;
+  background: linear-gradient(102deg, #072936 0%, #071923 48%, #0a1017 100%);
+  border: 1px solid rgba(148, 197, 212, 0.24);
+  border-radius: 14px;
+  padding: 1.85rem 2.25rem;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 1.5rem;
-  transition: all var(--trans);
+  position: relative;
+  overflow: hidden;
+  transition: border-color var(--trans), box-shadow var(--trans);
 }
 .home-cta-strip:hover {
-  border-color: rgba(102, 155, 188, 0.55);
-  box-shadow: 0 8px 30px rgba(0, 48, 73, 0.65);
+  border-color: rgba(6, 229, 245, 0.42);
+  box-shadow: 0 10px 32px rgba(4, 28, 38, 0.72);
 }
-.cta-strip-text h3 { font-size: 1.25rem; color: #ffffff; margin-bottom: 0.25rem; }
+.cta-strip-text {
+  min-width: 0;
+  z-index: 1;
+}
+.cta-strip-text h3 {
+  font-size: 1.55rem;
+  color: #ffffff;
+  margin-bottom: 0.4rem;
+}
 .cta-strip-code-title {
   font-family: var(--font-mono) !important;
-  font-size: 1.25rem !important;
+  font-size: 1.6rem !important;
   font-weight: 700 !important;
   color: #ffffff !important;
-  letter-spacing: -0.01em;
-  margin-bottom: 0.35rem;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+  margin-bottom: 0.45rem;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.45rem;
 }
-.cta-strip-text p  { font-size: 0.9rem; color: var(--text-muted); }
+.cta-prompt {
+  color: #06e5f5;
+  margin-right: 0.2rem;
+}
+.cta-word {
+  color: #ffffff;
+}
+.cta-dot {
+  color: #6ea8b8;
+}
+.cta-commit-accent {
+  color: #06e5f5;
+}
+.cta-strip-text p {
+  font-size: 0.94rem;
+  color: #d6e2ea;
+  margin: 0;
+  line-height: 1.5;
+}
+.cta-branch-svg {
+  width: 124px;
+  height: 70px;
+  flex-shrink: 0;
+  margin-left: auto;
+  margin-right: 0.5rem;
+}
+.cta-github-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.72rem 1.35rem;
+  border-radius: 10px;
+  background: #d796ff;
+  color: #0c0a14 !important;
+  font-family: 'Plus Jakarta Sans', var(--font-sans);
+  font-size: 0.92rem;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+  flex-shrink: 0;
+  z-index: 1;
+  transition: background 200ms ease, transform 200ms ease, box-shadow 200ms ease;
+}
+.cta-github-pill:hover {
+  background: #e1aeff;
+  color: #0c0a14 !important;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 22px rgba(215, 150, 255, 0.36);
+}
+.cta-github-icon,
+.cta-arrow-icon {
+  flex-shrink: 0;
+  display: block;
+}
+@media (max-width: 820px) {
+  .cta-branch-svg {
+    display: none;
+  }
+}
 
 /* --------------------------------------------------------------------------
    7. Dedicated Projects Page Styles
