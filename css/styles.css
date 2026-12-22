@@ -1604,7 +1604,7 @@ ul, ol { list-style: none; }
 }
 
 .about-location-row {
-  margin: -0.35rem 0 0.9rem 0;
+  margin: 0 0 0.9rem 0;
   color: #ffffff;
 }
 
@@ -1907,6 +1907,21 @@ ul, ol { list-style: none; }
   width: 100%;
   height: 1px;
   background: rgba(255, 255, 255, 0.24);
+}
+
+.contact-channels-block {
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+}
+
+.contact-channels-heading {
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: #ffffff;
+  margin: 0;
+  letter-spacing: -0.015em;
+  line-height: 1.2;
 }
 
 .contact-panel-channels {
