@@ -1314,8 +1314,8 @@ function initHeroSignature() {
       lineGrad.addColorStop(0, '#ffffff');
       lineGrad.addColorStop(0.5, '#fdf0d5');
       lineGrad.addColorStop(1, '#ffffff');
-      ctx.shadowColor = 'rgba(253, 240, 213, 0.42)';
-      ctx.shadowBlur = 5;
+      ctx.shadowColor = 'transparent';
+      ctx.shadowBlur = 0;
 
       ctx.strokeStyle = lineGrad;
       ctx.lineWidth = 2.0;
@@ -1332,8 +1332,8 @@ function initHeroSignature() {
 
       if (progress < 1) {
         const tip = sigPoints[count - 1];
-        ctx.shadowColor = 'rgba(255, 255, 255, 0.7)';
-        ctx.shadowBlur = 7;
+        ctx.shadowColor = 'transparent';
+        ctx.shadowBlur = 0;
         ctx.fillStyle = '#ffffff';
         ctx.beginPath();
         ctx.arc(tip.x, tip.y, 2.0, 0, Math.PI * 2);
