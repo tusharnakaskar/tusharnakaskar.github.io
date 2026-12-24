@@ -548,7 +548,7 @@ ul, ol { list-style: none; }
 }
 
 .hero-role-prompt {
-  color: #45f5ad;
+  color: #ff2a2a;
   font-weight: 700;
 }
 
@@ -576,7 +576,7 @@ ul, ol { list-style: none; }
   justify-content: flex-start;
   flex-wrap: wrap;
   gap: 0.95rem;
-  margin-bottom: 2rem;
+  margin-bottom: 0;
 }
 
 .hero-btn-primary {
