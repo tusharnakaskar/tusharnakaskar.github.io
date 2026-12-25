@@ -1198,7 +1198,10 @@ ul, ol { list-style: none; }
     min-height: 440px;
   }
   .home-project-card .project-card-heading {
-    min-height: 2.85rem;
+    min-height: 3.5rem;
+    box-sizing: border-box;
+    display: flex;
+    align-items: flex-start;
   }
 }
 
