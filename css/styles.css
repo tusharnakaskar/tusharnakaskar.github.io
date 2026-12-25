@@ -1167,8 +1167,30 @@ ul, ol { list-style: none; }
 
 .home-project-card .project-card-heading {
   font-size: 1.12rem;
-  margin-bottom: 0.45rem;
+  margin-bottom: 0.75rem;
+  padding-bottom: 0.55rem;
   line-height: 1.3;
+  border-bottom: 1px solid transparent;
+}
+
+.home-project-card.card-accent-yellow .project-card-heading,
+.project-card.card-theme-yellow .project-title {
+  border-bottom: 1px solid rgba(255, 221, 0, 0.72);
+}
+
+.home-project-card.card-accent-magenta .project-card-heading,
+.project-card.card-theme-magenta .project-title {
+  border-bottom: 1px solid rgba(52, 211, 153, 0.72);
+}
+
+.home-project-card.card-accent-gold .project-card-heading,
+.project-card.card-theme-gold .project-title {
+  border-bottom: 1px solid rgba(102, 155, 188, 0.78);
+}
+
+.project-card .project-title {
+  padding-bottom: 0.45rem;
+  display: inline-block;
 }
 
 @media (min-width: 860px) {
