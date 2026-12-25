@@ -1222,195 +1222,46 @@ function initParallax() {
    10. Hero Neon Ink Signature Animation
    ========================================================================== */
 function initHeroSignature() {
-  const canvases = document.querySelectorAll('[data-signature-canvas]');
-  if (!canvases.length) return;
-
-  const sampleCubic = (p0, p1, p2, p3, t) => {
-    const u = 1 - t;
-    return {
-      x: u * u * u * p0.x + 3 * u * u * t * p1.x + 3 * u * t * t * p2.x + t * t * t * p3.x,
-      y: u * u * u * p0.y + 3 * u * u * t * p1.y + 3 * u * t * t * p2.y + t * t * t * p3.y
-    };
-  };
-
-  // Refined pixel-accurate Bezier trace of "Tushar N" + sweeping underline
-  const rawSegments = [
-    // T crossbar
-    { move: true,  pts: [{ x: 8.0, y: 12.0 }, { x: 17.0, y: 10.2 }, { x: 27.0, y: 8.8 }, { x: 36.8, y: 8.2 }] },
-    // T stem
-    { move: true,  pts: [{ x: 24.8, y: 9.6 }, { x: 22.0, y: 18.2 }, { x: 17.8, y: 28.8 }, { x: 14.4, y: 37.8 }] },
-    // u
-    { move: true,  pts: [{ x: 26.2, y: 20.8 }, { x: 22.0, y: 30.8 }, { x: 26.8, y: 32.8 }, { x: 33.2, y: 20.8 }] },
-    { move: false, pts: [{ x: 33.2, y: 20.8 }, { x: 30.8, y: 26.8 }, { x: 30.2, y: 31.2 }, { x: 33.6, y: 29.8 }] },
-    // s
-    { move: false, pts: [{ x: 33.6, y: 29.8 }, { x: 36.8, y: 27.0 }, { x: 40.2, y: 22.8 }, { x: 42.2, y: 19.6 }] },
-    { move: false, pts: [{ x: 42.2, y: 19.6 }, { x: 39.8, y: 20.0 }, { x: 38.2, y: 22.4 }, { x: 40.2, y: 24.4 }] },
-    { move: false, pts: [{ x: 40.2, y: 24.4 }, { x: 42.4, y: 26.2 }, { x: 41.2, y: 30.6 }, { x: 37.0, y: 29.4 }] },
-    // h
-    { move: true,  pts: [{ x: 44.4, y: 27.6 }, { x: 49.4, y: 21.8 }, { x: 56.2, y: 13.4 }, { x: 54.6, y: 8.4 }] },
-    { move: false, pts: [{ x: 54.6, y: 8.4 }, { x: 53.2, y: 6.8 }, { x: 49.8, y: 11.4 }, { x: 46.8, y: 22.2 }] },
-    { move: false, pts: [{ x: 46.8, y: 22.2 }, { x: 45.8, y: 25.6 }, { x: 45.0, y: 28.6 }, { x: 45.2, y: 29.6 }] },
-    { move: false, pts: [{ x: 45.2, y: 29.6 }, { x: 48.2, y: 22.2 }, { x: 52.6, y: 18.8 }, { x: 54.2, y: 21.6 }] },
-    { move: false, pts: [{ x: 54.2, y: 21.6 }, { x: 54.4, y: 24.8 }, { x: 51.6, y: 29.4 }, { x: 55.2, y: 29.2 }] },
-    // a
-    { move: false, pts: [{ x: 55.2, y: 29.2 }, { x: 58.8, y: 27.4 }, { x: 64.2, y: 19.8 }, { x: 66.2, y: 21.0 }] },
-    { move: false, pts: [{ x: 66.2, y: 21.0 }, { x: 62.2, y: 18.8 }, { x: 56.6, y: 23.6 }, { x: 57.2, y: 28.4 }] },
-    { move: false, pts: [{ x: 57.2, y: 28.4 }, { x: 58.0, y: 31.2 }, { x: 62.6, y: 28.8 }, { x: 66.4, y: 21.2 }] },
-    { move: false, pts: [{ x: 66.4, y: 21.2 }, { x: 64.8, y: 26.2 }, { x: 63.8, y: 30.2 }, { x: 67.0, y: 28.8 }] },
-    // r
-    { move: false, pts: [{ x: 67.0, y: 28.8 }, { x: 69.6, y: 26.2 }, { x: 72.6, y: 21.6 }, { x: 73.8, y: 20.0 }] },
-    { move: false, pts: [{ x: 73.8, y: 20.0 }, { x: 72.4, y: 23.8 }, { x: 71.0, y: 27.2 }, { x: 70.4, y: 29.4 }] },
-    { move: true,  pts: [{ x: 72.4, y: 23.0 }, { x: 75.0, y: 19.8 }, { x: 78.4, y: 19.6 }, { x: 81.2, y: 21.2 }] },
-    // N
-    { move: true,  pts: [{ x: 92.0, y: 29.6 }, { x: 95.0, y: 19.6 }, { x: 98.0, y: 10.6 }, { x: 100.2, y: 9.0 }] },
-    { move: false, pts: [{ x: 100.2, y: 9.0 }, { x: 102.4, y: 11.4 }, { x: 104.8, y: 23.2 }, { x: 108.0, y: 28.0 }] },
-    { move: false, pts: [{ x: 108.0, y: 28.0 }, { x: 110.2, y: 29.8 }, { x: 112.4, y: 26.6 }, { x: 114.2, y: 18.8 }] },
-    { move: false, pts: [{ x: 114.2, y: 18.8 }, { x: 115.6, y: 13.0 }, { x: 116.4, y: 9.6 }, { x: 116.8, y: 8.2 }] },
-    // Underline
-    { move: true,  pts: [{ x: 42.6, y: 47.2 }, { x: 68.0, y: 40.6 }, { x: 103.5, y: 37.4 }, { x: 131.2, y: 40.2 }] }
-  ];
-
-  const sigPoints = [];
-  rawSegments.forEach(seg => {
-    const p = seg.pts;
-    const steps = 40;
-    for (let i = 0; i <= steps; i++) {
-      const pt = sampleCubic(p[0], p[1], p[2], p[3], i / steps);
-      pt.move = i === 0 && seg.move;
-      sigPoints.push(pt);
-    }
-  });
+  const svgs = document.querySelectorAll('[data-signature-svg]');
+  if (!svgs.length) return;
 
   const DRAW_MS = 2800;
   const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  canvases.forEach(canvas => {
-    const ctx = canvas.getContext('2d');
-    if (!ctx) return;
+  svgs.forEach(svg => {
+    const paths = Array.from(svg.querySelectorAll('[data-sig-path]'));
+    if (!paths.length || prefersReduced) return;
 
-    let currentProgress = 0;
-    let startTime = null;
-    let rafId = null;
-    let hasTriggered = false;
+    const lengths = paths.map(p => p.getTotalLength());
+    const totalLength = lengths.reduce((sum, l) => sum + l, 0);
+    if (!totalLength) return;
 
-    function drawSignature(progress) {
-      currentProgress = progress;
-      const w = canvas.clientWidth;
-      const h = canvas.clientHeight;
-      if (!w || !h) return;
+    paths.forEach((p, i) => {
+      p.style.strokeDasharray = `${lengths[i]}`;
+      p.style.strokeDashoffset = `${lengths[i]}`;
+    });
 
-      ctx.clearRect(0, 0, w, h);
-
-      const scale = Math.min(w / 146, h / 56);
-      const count = Math.floor(progress * sigPoints.length);
-      if (count < 2) return;
-
-      ctx.save();
-      ctx.translate(w / 2, h / 2 + 1);
-      ctx.scale(scale, scale);
-      ctx.translate(-69.6, -27.4);
-
-      const lineGrad = ctx.createLinearGradient(8, 0, 131, 0);
-      lineGrad.addColorStop(0, '#ffffff');
-      lineGrad.addColorStop(0.5, '#faf1dc');
-      lineGrad.addColorStop(1, '#ffffff');
-      ctx.shadowColor = 'transparent';
-      ctx.shadowBlur = 0;
-
-      ctx.strokeStyle = lineGrad;
-      ctx.lineWidth = 1.82;
-      ctx.lineCap = 'round';
-      ctx.lineJoin = 'round';
-      ctx.imageSmoothingEnabled = true;
-      ctx.imageSmoothingQuality = 'high';
-
-      ctx.beginPath();
-      for (let i = 0; i < count; i++) {
-        const pt = sigPoints[i];
-        if (pt.move || i === 0) ctx.moveTo(pt.x, pt.y);
-        else ctx.lineTo(pt.x, pt.y);
-      }
-      ctx.stroke();
-
-      if (progress < 1) {
-        const tip = sigPoints[count - 1];
-        ctx.shadowColor = 'transparent';
-        ctx.shadowBlur = 0;
-        ctx.fillStyle = '#ffffff';
-        ctx.beginPath();
-        ctx.arc(tip.x, tip.y, 2.0, 0, Math.PI * 2);
-        ctx.fill();
-      }
-
-      ctx.restore();
-    }
-
-    function resize() {
-      const dpr = Math.min(Math.max(window.devicePixelRatio || 1, 3), 4);
-      const rect = canvas.getBoundingClientRect();
-      if (!rect.width || !rect.height) return;
-      canvas.width = Math.round(rect.width * dpr);
-      canvas.height = Math.round(rect.height * dpr);
-      ctx.setTransform(canvas.width / rect.width, 0, 0, canvas.height / rect.height, 0, 0);
-      if (currentProgress > 0) {
-        drawSignature(currentProgress);
-      }
-    }
-
-    resize();
-    window.addEventListener('resize', resize, { passive: true });
-
-    if (prefersReduced) {
-      drawSignature(1);
-      return;
-    }
-
+    const startTime = performance.now();
     function animate(now) {
-      const elapsed = now - startTime;
-      const drawProgress = Math.min(elapsed / DRAW_MS, 1);
-      drawSignature(drawProgress);
-      if (drawProgress < 1) {
-        rafId = requestAnimationFrame(animate);
+      const progress = Math.min((now - startTime) / DRAW_MS, 1);
+      let drawn = progress * totalLength;
+      for (let i = 0; i < paths.length; i++) {
+        const len = lengths[i];
+        const segDrawn = Math.max(0, Math.min(len, drawn));
+        paths[i].style.strokeDashoffset = `${len - segDrawn}`;
+        drawn -= len;
+      }
+      if (progress < 1) {
+        requestAnimationFrame(animate);
       } else {
-        rafId = null;
-      }
-    }
-
-    function startDraw() {
-      hasTriggered = true;
-      if (rafId !== null) {
-        cancelAnimationFrame(rafId);
-        rafId = null;
-      }
-      startTime = performance.now();
-      rafId = requestAnimationFrame(animate);
-    }
-
-    const wrap = canvas.parentElement;
-    const isNavSignature = Boolean(canvas.closest('.brand-logo'));
-    if (wrap && !isNavSignature) {
-      wrap.addEventListener('click', startDraw);
-    }
-
-    if (isNavSignature) {
-      startDraw();
-      return;
-    }
-
-    const observeTarget = canvas.closest('#contact') || wrap || canvas;
-    if ('IntersectionObserver' in window && observeTarget) {
-      const observer = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-          if (entry.isIntersecting && !hasTriggered) {
-            startDraw();
-            observer.disconnect();
-          }
+        paths.forEach(p => {
+          p.style.strokeDasharray = '';
+          p.style.strokeDashoffset = '';
         });
-      }, { threshold: 0.25 });
-      observer.observe(observeTarget);
-    } else {
-      startDraw();
+      }
     }
+
+    requestAnimationFrame(animate);
   });
 }
 
