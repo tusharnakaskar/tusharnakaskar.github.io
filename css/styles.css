@@ -352,24 +352,24 @@ ul, ol { list-style: none; }
   font-weight: 600;
 }
 
-/* Resume navigation button: crisp outline matching hero mockup */
+/* Resume navigation button: crisp outline matching main hero text (#f6e7cb) */
 .nav-btn-resume {
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
-  color: #ffffff !important;
+  color: #f6e7cb !important;
   font-weight: 600;
   padding: 0.45rem 1.05rem;
   border-radius: var(--radius-sm);
-  background: rgba(255, 255, 255, 0.03);
-  border: 1px solid rgba(255, 255, 255, 0.55);
+  background: rgba(246, 231, 203, 0.04);
+  border: 1px solid rgba(246, 231, 203, 0.72);
   transition: all 250ms ease;
 }
 .nav-btn-resume:hover {
-  color: #ffffff !important;
-  background: rgba(255, 255, 255, 0.09);
-  border-color: rgba(255, 255, 255, 0.85);
-  box-shadow: 0 0 12px rgba(255, 255, 255, 0.14);
+  color: #fff3da !important;
+  background: rgba(246, 231, 203, 0.12);
+  border-color: #f6e7cb;
+  box-shadow: 0 0 12px rgba(246, 231, 203, 0.22);
   transform: translateY(-1px);
 }
 .nav-resume-arrow {
@@ -457,17 +457,17 @@ ul, ol { list-style: none; }
 
 /* Resume mobile button */
 .mobile-btn-resume {
-  color: #ffffff !important;
+  color: #f6e7cb !important;
   font-weight: 600;
-  background: transparent;
-  border: 1px solid #a8478c;
+  background: rgba(246, 231, 203, 0.04);
+  border: 1px solid rgba(246, 231, 203, 0.72);
 }
 .mobile-btn-resume:hover,
 .mobile-btn-resume.active {
-  color: #ffffff !important;
-  background: transparent;
-  border-color: #b8529a;
-  box-shadow: 0 0 10px rgba(168, 71, 140, 0.4);
+  color: #fff3da !important;
+  background: rgba(246, 231, 203, 0.12);
+  border-color: #f6e7cb;
+  box-shadow: 0 0 10px rgba(246, 231, 203, 0.2);
 }
 
 /* --------------------------------------------------------------------------
