@@ -1273,7 +1273,7 @@ function initHeroSignature() {
   const sigPoints = [];
   rawSegments.forEach(seg => {
     const p = seg.pts;
-    const steps = 16;
+    const steps = 40;
     for (let i = 0; i <= steps; i++) {
       const pt = sampleCubic(p[0], p[1], p[2], p[3], i / steps);
       pt.move = i === 0 && seg.move;
@@ -1312,15 +1312,17 @@ function initHeroSignature() {
 
       const lineGrad = ctx.createLinearGradient(8, 0, 131, 0);
       lineGrad.addColorStop(0, '#ffffff');
-      lineGrad.addColorStop(0.5, '#fdf0d5');
+      lineGrad.addColorStop(0.5, '#faf1dc');
       lineGrad.addColorStop(1, '#ffffff');
       ctx.shadowColor = 'transparent';
       ctx.shadowBlur = 0;
 
       ctx.strokeStyle = lineGrad;
-      ctx.lineWidth = 2.0;
+      ctx.lineWidth = 1.82;
       ctx.lineCap = 'round';
       ctx.lineJoin = 'round';
+      ctx.imageSmoothingEnabled = true;
+      ctx.imageSmoothingQuality = 'high';
 
       ctx.beginPath();
       for (let i = 0; i < count; i++) {
@@ -1344,12 +1346,12 @@ function initHeroSignature() {
     }
 
     function resize() {
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const dpr = Math.min(Math.max(window.devicePixelRatio || 1, 3), 4);
       const rect = canvas.getBoundingClientRect();
       if (!rect.width || !rect.height) return;
-      canvas.width = rect.width * dpr;
-      canvas.height = rect.height * dpr;
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      canvas.width = Math.round(rect.width * dpr);
+      canvas.height = Math.round(rect.height * dpr);
+      ctx.setTransform(canvas.width / rect.width, 0, 0, canvas.height / rect.height, 0, 0);
       if (currentProgress > 0) {
         drawSignature(currentProgress);
       }
