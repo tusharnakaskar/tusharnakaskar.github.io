@@ -3099,7 +3099,7 @@ html.split-transition-active .split-curtain-right,
   flex-wrap: wrap;
   gap: 0.45rem;
   font-size: 0.95rem;
-  margin-bottom: 0.45rem;
+  margin-bottom: 0.22rem;
   color: #e2e8f0;
 }
 
@@ -3110,7 +3110,7 @@ html.split-transition-active .split-curtain-right,
   font-size: 0.92rem;
   font-weight: 500;
   color: #cbd5e1;
-  margin-bottom: 1.05rem;
+  margin-bottom: 1.15rem;
 }
 
 .pub-college-row svg {
