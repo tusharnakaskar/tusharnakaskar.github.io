@@ -3106,14 +3106,16 @@ html.split-transition-active .split-curtain-right,
 .pub-college-row {
   display: inline-flex;
   align-items: center;
-  gap: 0.5rem;
-  font-size: 0.92rem;
+  gap: 0.42rem;
+  font-size: 0.82rem;
   font-weight: 500;
   color: #cbd5e1;
   margin-bottom: 1.15rem;
 }
 
 .pub-college-row svg {
+  width: 15px;
+  height: 15px;
   color: #f4a4bd;
   flex-shrink: 0;
 }
